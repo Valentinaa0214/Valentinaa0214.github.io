@@ -683,73 +683,93 @@ dialog.party[open]{display:flex; flex-direction:column}
       <div class="proj face back" inert>
       <h3><span class="en">Cloud-Native Asset Management · Asset Module</span><span class="zh">雲原生資產管理系統 · 資產模組</span></h3>
         <div class="diagram">
-          <svg class="dia wide" viewBox="0 0 960 286" aria-hidden="true">
-            <rect class="pn" x="1" y="1" width="958" height="284" rx="8"/>
-            <path class="life" d="M104 62L936 62"/>
-            <path class="life" d="M104 148L936 148"/>
-            <path class="life" d="M104 234L936 234"/>
-            <rect class="bx bl" x="170" y="53" width="260" height="18" rx="3"/>
-            <rect class="bx rd" x="232" y="225" width="358" height="18" rx="3"/>
-            <rect class="bx bl" x="700" y="225" width="166" height="18" rx="3"/>
-            <path class="ar" d="M170 135L170 75" marker-end="url(#ah)"/>
-            <path class="ar" d="M232 161L232 221" marker-end="url(#ah)"/>
-            <path class="ar" d="M430 73L430 133" marker-end="url(#ah)"/>
-            <path class="ar r" d="M590 223L590 163" marker-end="url(#ah-r)"/>
-            <path class="ar" d="M700 161L700 221" marker-end="url(#ah)"/>
-            <path class="ar" d="M866 223L866 163" marker-end="url(#ah)"/>
-            <rect class="bx wh" x="155" y="137" width="30" height="22" rx="5"/><text class="n" x="170" y="152.5"><tspan class="m">v<tspan class="sb" dy="4">3</tspan></tspan></text>
-            <rect class="bx wh" x="217" y="137" width="30" height="22" rx="5"/><text class="n" x="232" y="152.5"><tspan class="m">v<tspan class="sb" dy="4">3</tspan></tspan></text>
-            <rect class="bx wh" x="415" y="137" width="30" height="22" rx="5"/><text class="n" x="430" y="152.5"><tspan class="m">v<tspan class="sb" dy="4">4</tspan></tspan></text>
-            <rect class="bx wh" x="685" y="137" width="30" height="22" rx="5"/><text class="n" x="700" y="152.5"><tspan class="m">v<tspan class="sb" dy="4">4</tspan></tspan></text>
-            <rect class="bx wh" x="851" y="137" width="30" height="22" rx="5"/><text class="n" x="866" y="152.5"><tspan class="m">v<tspan class="sb" dy="4">5</tspan></tspan></text>
-            <rect class="bx rd" x="573" y="137" width="34" height="22" rx="5"/><text class="b rt" x="590" y="152.5">409</text>
-            <text class="b en" x="20" y="67" text-anchor="start">User A</text><text class="b zh" x="20" y="67" text-anchor="start">使用者 A</text>
-            <text class="b en" x="20" y="153" text-anchor="start">Database</text><text class="b zh" x="20" y="153" text-anchor="start">資料庫</text>
-            <text class="b en" x="20" y="239" text-anchor="start">User B</text><text class="b zh" x="20" y="239" text-anchor="start">使用者 B</text>
-            <text class="s en" x="178" y="118" text-anchor="start">read</text><text class="s zh" x="178" y="118" text-anchor="start">讀取</text>
-            <text class="s en" x="240" y="190" text-anchor="start">read</text><text class="s zh" x="240" y="190" text-anchor="start">讀取</text>
-            <text class="s en" x="438" y="118" text-anchor="start">update accepted</text><text class="s zh" x="438" y="118" text-anchor="start">更新成功</text>
-            <text class="s rt en" x="582" y="190" text-anchor="end">version mismatch</text><text class="s rt zh" x="582" y="190" text-anchor="end">版本不符</text>
-            <text class="s en" x="708" y="190" text-anchor="start">reload</text><text class="s zh" x="708" y="190" text-anchor="start">重新讀取</text>
-            <text class="s en" x="858" y="190" text-anchor="end">accepted</text><text class="s zh" x="858" y="190" text-anchor="end">更新成功</text>
-            <text class="s en" x="300" y="44">editing</text><text class="s zh" x="300" y="44">編輯中</text>
-            <text class="s en" x="411" y="260">editing the same asset</text><text class="s zh" x="411" y="260">編輯同一筆資產</text>
-            <text class="s en" x="783" y="260">editing again</text><text class="s zh" x="783" y="260">再次編輯</text>
-            <text class="s en" x="936" y="272" text-anchor="end">time</text><text class="s zh" x="936" y="272" text-anchor="end">時間</text>
+          <svg class="dia wide" viewBox="0 0 960 322" aria-hidden="true">
+            <rect class="pn" x="1" y="1" width="536" height="320" rx="8"/><text class="pt en" x="15" y="24" text-anchor="start">(a) System</text><text class="pt zh" x="15" y="24" text-anchor="start">(a) 系統架構</text>
+            <rect class="pn" x="553" y="1" width="406" height="320" rx="8"/><text class="pt en" x="567" y="24" text-anchor="start">(b) Asset lifecycle</text><text class="pt zh" x="567" y="24" text-anchor="start">(b) 資產生命週期</text>
+            <rect class="bx wh dash" x="120" y="40" width="282" height="214" rx="6"/>
+            <text class="s en" x="132" y="60" text-anchor="start">Google Kubernetes Engine, autoscaled</text><text class="s zh" x="132" y="60" text-anchor="start">Google Kubernetes Engine,自動擴展</text>
+            <rect class="bx gy" x="12" y="93" width="88" height="38" rx="5"/><text class="b en" x="56" y="116.5">Employees</text><text class="b zh" x="56" y="116.5">員工</text>
+            <rect class="bx gy" x="12" y="169" width="88" height="38" rx="5"/><text class="b en" x="56" y="192.5">Admins</text><text class="b zh" x="56" y="192.5">管理員</text>
+            <path class="ar" d="M100 112H112V150H130" marker-end="url(#ah)"/>
+            <path class="ar" d="M100 188H112V150"/>
+            <rect class="bx bl" x="134" y="124" width="88" height="52" rx="5"/><text class="b en" x="178" y="146">Frontend</text><text class="b zh" x="178" y="146">前端</text><text class="s" x="178" y="163">React</text>
+            <path class="ar" d="M222 150H254" marker-end="url(#ah)"/>
+            <rect class="bx bl" x="256" y="72" width="136" height="172" rx="6"/>
+            <text class="b en" x="324" y="92">Backend</text><text class="b zh" x="324" y="92">後端</text>
+            <text class="s" x="324" y="108">FastAPI</text>
+            <rect class="bx or" x="264" y="118.5" width="120" height="25" rx="5"/><text class="n en" x="324" y="135.5">Assets</text><text class="n zh" x="324" y="135.5">資產</text>
+            <rect class="bx wh" x="264" y="149.5" width="120" height="25" rx="5"/><text class="n en" x="324" y="166.5">Repair tickets</text><text class="n zh" x="324" y="166.5">維修工單</text>
+            <rect class="bx wh" x="264" y="180.5" width="120" height="25" rx="5"/><text class="n en" x="324" y="197.5">Users</text><text class="n zh" x="324" y="197.5">使用者</text>
+            <rect class="bx wh" x="264" y="211.5" width="120" height="25" rx="5"/><text class="n en" x="324" y="228.5">Audit log</text><text class="n zh" x="324" y="228.5">稽核日誌</text>
+            <path class="ar" d="M392 82H420" marker-end="url(#ah)"/><rect class="bx gn" x="422" y="61" width="108" height="42" rx="5"/><text class="b" x="476" y="78">Cloud SQL</text><text class="s en" x="476" y="95">records</text><text class="s zh" x="476" y="95">資料</text>
+            <path class="ar" d="M392 132H420" marker-end="url(#ah)"/><rect class="bx gn" x="422" y="111" width="108" height="42" rx="5"/><text class="b" x="476" y="128">Redis</text><text class="s en" x="476" y="145">cache, queue</text><text class="s zh" x="476" y="145">快取與佇列</text>
+            <path class="ar" d="M392 182H420" marker-end="url(#ah)"/><rect class="bx gn" x="422" y="161" width="108" height="42" rx="5"/><text class="b" x="476" y="178">Cloud Storage</text><text class="s en" x="476" y="195">photos</text><text class="s zh" x="476" y="195">維修照片</text>
+            <path class="ar" d="M392 232H420" marker-end="url(#ah)"/><rect class="bx gn" x="422" y="211" width="108" height="42" rx="5"/><text class="b" x="476" y="228">Email</text><text class="s en" x="476" y="245">notifications</text><text class="s zh" x="476" y="245">通知</text>
+            <rect class="bx wh dash" x="124" y="275" width="160" height="30" rx="5"/><text class="n" x="204" y="294.5">GitHub Actions CI/CD</text>
+            <path class="ar" d="M204 275V256" marker-end="url(#ah)"/>
+            <rect class="bx wh dash" x="320" y="275" width="160" height="30" rx="5"/><text class="n" x="400" y="294.5">Prometheus, Grafana</text>
+            <path class="ar" d="M340 254V275" marker-end="url(#ah)"/>
+            <rect class="bx gn" x="566" y="79" width="92" height="34" rx="5"/><text class="b en" x="612" y="100.5">Available</text><text class="b zh" x="612" y="100.5">閒置</text>
+            <rect class="bx bl" x="714" y="79" width="84" height="34" rx="5"/><text class="b en" x="756" y="100.5">In use</text><text class="b zh" x="756" y="100.5">使用中</text>
+            <rect class="bx rd" x="848" y="79" width="100" height="34" rx="5"/><text class="b en" x="898" y="100.5">Maintenance</text><text class="b zh" x="898" y="100.5">維修中</text>
+            <path class="ar" d="M658 96H712" marker-end="url(#ah)"/>
+            <text class="s en" x="685" y="86">transfer</text><text class="s zh" x="685" y="86">轉移</text>
+            <path class="ar" d="M798 90H846" marker-end="url(#ah)"/>
+            <text class="s en" x="822" y="80">repair</text><text class="s zh" x="822" y="80">報修</text>
+            <path class="ar" d="M848 103H800" marker-end="url(#ah)"/>
+            <text class="s en" x="823" y="120">closed</text><text class="s zh" x="823" y="120">結案</text>
+            <rect class="bx wh" x="566" y="169" width="92" height="34" rx="5"/><text class="b en" x="612" y="190.5">Borrowed</text><text class="b zh" x="612" y="190.5">已借出</text>
+            <path class="ar" d="M604 113V167" marker-end="url(#ah)"/>
+            <path class="ar" d="M620 169V115" marker-end="url(#ah)"/>
+            <text class="s en" x="630" y="146" text-anchor="start">loaner</text><text class="s zh" x="630" y="146" text-anchor="start">備用機</text>
+            <rect class="bx gy" x="706" y="169" width="100" height="34" rx="5"/><text class="b en" x="756" y="190.5">Deactivated</text><text class="b zh" x="756" y="190.5">已停用</text>
+            <path class="ar" d="M756 113V167" marker-end="url(#ah)"/>
+            <text class="s en" x="766" y="146" text-anchor="start">retire</text><text class="s zh" x="766" y="146" text-anchor="start">停用</text>
+            <rect class="bx or" x="568" y="242" width="376" height="48" rx="5"/><text class="n en" x="756" y="262">Every asset update checks its version</text><text class="n zh" x="756" y="262">每次更新資產都會檢查版本號</text><text class="s en" x="756" y="279">a stale write is rejected with HTTP 409</text><text class="s zh" x="756" y="279">版本過期的寫入會收到 HTTP 409</text>
           </svg>
-          <svg class="dia tall" viewBox="0 0 300 562" aria-hidden="true">
-            <rect class="pn" x="1" y="1" width="298" height="560" rx="8"/>
-            <path class="life" d="M52 66L52 540"/>
-            <path class="life" d="M150 66L150 540"/>
-            <path class="life" d="M248 66L248 540"/>
-            <rect class="bx bl" x="43" y="96" width="18" height="144" rx="3"/>
-            <rect class="bx rd" x="239" y="138" width="18" height="192" rx="3"/>
-            <rect class="bx bl" x="239" y="406" width="18" height="90" rx="3"/>
-            <path class="ar" d="M134 96L65 96" marker-end="url(#ah)"/>
-            <path class="ar" d="M166 138L235 138" marker-end="url(#ah)"/>
-            <path class="ar" d="M63 240L132 240" marker-end="url(#ah)"/>
-            <path class="ar r" d="M237 330L168 330" marker-end="url(#ah-r)"/>
-            <path class="ar" d="M166 406L235 406" marker-end="url(#ah)"/>
-            <path class="ar" d="M237 496L168 496" marker-end="url(#ah)"/>
-            <rect class="bx wh" x="135" y="85" width="30" height="22" rx="5"/><text class="n" x="150" y="100.5"><tspan class="m">v<tspan class="sb" dy="4">3</tspan></tspan></text>
-            <rect class="bx wh" x="135" y="127" width="30" height="22" rx="5"/><text class="n" x="150" y="142.5"><tspan class="m">v<tspan class="sb" dy="4">3</tspan></tspan></text>
-            <rect class="bx wh" x="135" y="229" width="30" height="22" rx="5"/><text class="n" x="150" y="244.5"><tspan class="m">v<tspan class="sb" dy="4">4</tspan></tspan></text>
-            <rect class="bx wh" x="135" y="395" width="30" height="22" rx="5"/><text class="n" x="150" y="410.5"><tspan class="m">v<tspan class="sb" dy="4">4</tspan></tspan></text>
-            <rect class="bx wh" x="135" y="485" width="30" height="22" rx="5"/><text class="n" x="150" y="500.5"><tspan class="m">v<tspan class="sb" dy="4">5</tspan></tspan></text>
-            <rect class="bx rd" x="133" y="319" width="34" height="22" rx="5"/><text class="b rt" x="150" y="334.5">409</text>
-            <text class="b en" x="52" y="34">User A</text><text class="b zh" x="52" y="34">使用者 A</text>
-            <text class="b en" x="150" y="34">Database</text><text class="b zh" x="150" y="34">資料庫</text>
-            <text class="b en" x="248" y="34">User B</text><text class="b zh" x="248" y="34">使用者 B</text>
-            <text class="s en" x="100" y="88">read</text><text class="s zh" x="100" y="88">讀取</text>
-            <text class="s en" x="200" y="130">read</text><text class="s zh" x="200" y="130">讀取</text>
-            <text class="s en" x="100" y="232">accepted</text><text class="s zh" x="100" y="232">成功</text>
-            <text class="s rt en" x="202" y="322">mismatch</text><text class="s rt zh" x="202" y="322">版本不符</text>
-            <text class="s en" x="200" y="398">reload</text><text class="s zh" x="200" y="398">重讀</text>
-            <text class="s en" x="200" y="488">accepted</text><text class="s zh" x="200" y="488">成功</text>
-            <text class="s en" x="18" y="552" text-anchor="start">time ↓</text><text class="s zh" x="18" y="552" text-anchor="start">時間 ↓</text>
+          <svg class="dia tall" viewBox="0 0 300 860" aria-hidden="true">
+            <rect class="pn" x="1" y="1" width="298" height="494" rx="8"/><text class="pt en" x="15" y="24" text-anchor="start">(a) System</text><text class="pt zh" x="15" y="24" text-anchor="start">(a) 系統架構</text>
+            <rect class="pn" x="1" y="511" width="298" height="348" rx="8"/><text class="pt en" x="15" y="534" text-anchor="start">(b) Asset lifecycle</text><text class="pt zh" x="15" y="534" text-anchor="start">(b) 資產生命週期</text>
+            <rect class="bx wh dash" x="14" y="106" width="272" height="218" rx="6"/>
+            <rect class="bx gy" x="40" y="41" width="88" height="38" rx="5"/><text class="b en" x="84" y="64.5">Employees</text><text class="b zh" x="84" y="64.5">員工</text>
+            <rect class="bx gy" x="172" y="41" width="88" height="38" rx="5"/><text class="b en" x="216" y="64.5">Admins</text><text class="b zh" x="216" y="64.5">管理員</text>
+            <path class="ar" d="M84 79V94H150V128" marker-end="url(#ah)"/>
+            <path class="ar" d="M216 79V94H150"/>
+            <text class="s en" x="24" y="316" text-anchor="start">GKE, autoscaled</text><text class="s zh" x="24" y="316" text-anchor="start">GKE,自動擴展</text>
+            <rect class="bx bl" x="102" y="130" width="96" height="52" rx="5"/><text class="b en" x="150" y="152">Frontend</text><text class="b zh" x="150" y="152">前端</text><text class="s" x="150" y="169">React</text>
+            <path class="ar" d="M150 182V200" marker-end="url(#ah)"/>
+            <rect class="bx bl" x="26" y="202" width="248" height="96" rx="6"/>
+            <text class="b en" x="150" y="220">Backend, FastAPI</text><text class="b zh" x="150" y="220">後端 FastAPI</text>
+            <rect class="bx or" x="34" y="231.5" width="112" height="25" rx="5"/><text class="n en" x="90" y="248.5">Assets</text><text class="n zh" x="90" y="248.5">資產</text>
+            <rect class="bx wh" x="154" y="231.5" width="112" height="25" rx="5"/><text class="n en" x="210" y="248.5">Repair tickets</text><text class="n zh" x="210" y="248.5">維修工單</text>
+            <rect class="bx wh" x="34" y="262.5" width="112" height="25" rx="5"/><text class="n en" x="90" y="279.5">Users</text><text class="n zh" x="90" y="279.5">使用者</text>
+            <rect class="bx wh" x="154" y="262.5" width="112" height="25" rx="5"/><text class="n en" x="210" y="279.5">Audit log</text><text class="n zh" x="210" y="279.5">稽核日誌</text>
+            <path class="ar" d="M150 298V341" marker-end="url(#ah)"/>
+            <rect class="bx gn" x="22" y="343" width="124" height="42" rx="5"/><text class="b" x="84" y="360">Cloud SQL</text><text class="s en" x="84" y="377">records</text><text class="s zh" x="84" y="377">資料</text>
+            <rect class="bx gn" x="154" y="343" width="124" height="42" rx="5"/><text class="b" x="216" y="360">Redis</text><text class="s en" x="216" y="377">cache, queue</text><text class="s zh" x="216" y="377">快取與佇列</text>
+            <rect class="bx gn" x="22" y="391" width="124" height="42" rx="5"/><text class="b" x="84" y="408">Cloud Storage</text><text class="s en" x="84" y="425">photos</text><text class="s zh" x="84" y="425">維修照片</text>
+            <rect class="bx gn" x="154" y="391" width="124" height="42" rx="5"/><text class="b" x="216" y="408">Email</text><text class="s en" x="216" y="425">notifications</text><text class="s zh" x="216" y="425">通知</text>
+            <rect class="bx wh dash" x="14" y="446" width="272" height="42" rx="5"/><text class="n" x="150" y="463">GitHub Actions CI/CD</text><text class="n" x="150" y="480">Prometheus, Grafana</text>
+            <rect class="bx gn" x="26" y="555" width="100" height="34" rx="5"/><text class="b en" x="76" y="576.5">Available</text><text class="b zh" x="76" y="576.5">閒置</text>
+            <rect class="bx bl" x="26" y="645" width="100" height="34" rx="5"/><text class="b en" x="76" y="666.5">In use</text><text class="b zh" x="76" y="666.5">使用中</text>
+            <rect class="bx rd" x="26" y="735" width="100" height="34" rx="5"/><text class="b en" x="76" y="756.5">Maintenance</text><text class="b zh" x="76" y="756.5">維修中</text>
+            <path class="ar" d="M76 589V643" marker-end="url(#ah)"/>
+            <text class="s en" x="86" y="620" text-anchor="start">transfer</text><text class="s zh" x="86" y="620" text-anchor="start">轉移</text>
+            <path class="ar" d="M66 679V733" marker-end="url(#ah)"/>
+            <text class="s en" x="58" y="710" text-anchor="end">repair</text><text class="s zh" x="58" y="710" text-anchor="end">報修</text>
+            <path class="ar" d="M86 735V681" marker-end="url(#ah)"/>
+            <text class="s en" x="94" y="710" text-anchor="start">closed</text><text class="s zh" x="94" y="710" text-anchor="start">結案</text>
+            <rect class="bx wh" x="186" y="555" width="96" height="34" rx="5"/><text class="b en" x="234" y="576.5">Borrowed</text><text class="b zh" x="234" y="576.5">已借出</text>
+            <path class="ar" d="M126 567H184" marker-end="url(#ah)"/>
+            <path class="ar" d="M186 578H128" marker-end="url(#ah)"/>
+            <text class="s en" x="156" y="558">loaner</text><text class="s zh" x="156" y="558">備用機</text>
+            <rect class="bx gy" x="182" y="645" width="104" height="34" rx="5"/><text class="b en" x="234" y="666.5">Deactivated</text><text class="b zh" x="234" y="666.5">已停用</text>
+            <path class="ar" d="M126 662H180" marker-end="url(#ah)"/>
+            <text class="s en" x="153" y="652">retire</text><text class="s zh" x="153" y="652">停用</text>
+            <rect class="bx or" x="14" y="794" width="272" height="48" rx="5"/><text class="n en" x="150" y="814">Every asset update checks its version</text><text class="n zh" x="150" y="814">每次更新資產都會檢查版本號</text><text class="s en" x="150" y="831">stale write: HTTP 409</text><text class="s zh" x="150" y="831">版本過期:HTTP 409</text>
           </svg>
         </div>
-      <div class="proj-foot"><p class="flow-note"><span class="en"><b>Figure 3.</b> Optimistic locking. Two users read version 3; the later update carries a stale version, is rejected with HTTP 409, and succeeds after a reload.</span><span class="zh"><b>圖 3.</b> 樂觀鎖。兩位使用者都讀到版本 3;較晚送出的更新因版本過期而收到 HTTP 409,重新讀取後才成功。</span></p><button type="button" class="turn" data-to="front"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0114-5.300L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.300L4 15M4 20v-5h5"/></svg><span class="en">Back to summary</span><span class="zh">回到介紹</span></button></div>
+      <div class="proj-foot"><p class="flow-note"><span class="en"><b>Figure 3.</b> (a) Employees and admins manage company assets through a web app running on GKE. (b) An asset moves between states through transfers and repair tickets. Orange marks the asset module I built.</span><span class="zh"><b>圖 3.</b> (a) 員工與管理員透過部署在 GKE 上的網頁管理公司資產。(b) 資產隨轉移與維修工單變換狀態。橘色為我負責的資產模組。</span></p><button type="button" class="turn" data-to="front"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0114-5.300L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.300L4 15M4 20v-5h5"/></svg><span class="en">Back to summary</span><span class="zh">回到介紹</span></button></div>
       </div>
     </div></article>
     <article class="flip"><div class="flip-inner">
