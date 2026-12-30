@@ -197,6 +197,60 @@ h2{margin:0; font-size:clamp(1.6rem,3vw,2rem); letter-spacing:-.02em}
 .awards time{flex:none; min-width:42px; font-weight:700; color:var(--accent); font-size:14px}
 @media (max-width:760px){ .grid2{grid-template-columns:1fr} }
 
+/* ---------- small touches ---------- */
+/* reading progress along the bottom edge of the top bar */
+.topbar::after{
+  content:""; position:absolute; left:0; right:0; bottom:-1px; height:2px; transform:scaleX(0); transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+}
+@supports (animation-timeline:scroll()){
+  .topbar::after{animation:progress linear both; animation-timeline:scroll(root)}
+}
+@keyframes progress{to{transform:scaleX(1)}}
+.nav a.active{color:var(--accent); background:rgba(38,66,139,.09)}
+
+/* faint dots behind the hero, echoing the portrait card */
+.hero{position:relative}
+.hero::before{
+  content:""; position:absolute; inset:-64px 0 0; z-index:-1; pointer-events:none;
+  background:radial-gradient(rgba(38,66,139,.17) 1.1px,transparent 1.4px) 0 0/22px 22px;
+  -webkit-mask-image:radial-gradient(60% 75% at 78% 42%,#000,transparent); mask-image:radial-gradient(60% 75% at 78% 42%,#000,transparent);
+}
+
+/* soft light that follows the mouse across cards */
+.proj,.card,.job.featured{transition:border-color .25s, box-shadow .25s}
+@media (hover:hover){
+  .proj:hover,.card:hover,.job.featured:hover{
+    border-color:#c3cfec;
+    background-image:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(61,99,201,.11),transparent 70%);
+  }
+  .proj:hover,.card:hover{box-shadow:0 18px 40px -30px rgba(27,47,102,.55)}
+}
+.proj strong{color:var(--accent); font-weight:700}
+
+/* experience timeline: the bunny walks down the line as you scroll */
+.timeline{position:relative}
+.rail{display:none}
+@media (min-width:761px){
+  .rail{
+    display:block; position:absolute; z-index:1; left:185px; top:42px; bottom:26px; width:2px; border-radius:2px;
+    background:#dbe2f1; pointer-events:none;
+  }
+  .rail i{position:absolute; inset:0; border-radius:2px; background:var(--accent-2); transform:scaleY(var(--p,0)); transform-origin:50% 0}
+  .rail canvas{
+    position:absolute; left:-11px; top:calc(var(--p,0) * 100%); width:24px; height:28px; margin-top:-24px; image-rendering:pixelated;
+  }
+  .rail.walking canvas{animation:step .32s ease-in-out infinite}
+  .timeline .job{position:relative}
+  .timeline .job::before{
+    content:""; position:absolute; z-index:1; left:178px; top:35px; width:12px; height:12px; border-radius:50%;
+    background:var(--bg); border:2px solid #c3cfec; transition:background .3s, border-color .3s;
+  }
+  .timeline .job.featured::before{left:205px}
+  .timeline .job.passed::before{background:var(--accent-2); border-color:var(--accent-2)}
+}
+@keyframes step{50%{transform:translateY(-5px)}}
+
 /* ---------- footer ---------- */
 footer{margin-top:72px; padding:30px 0 40px; border-top:1px solid var(--line); color:var(--muted); font-size:14px}
 footer .wrap{display:flex; flex-wrap:wrap; gap:12px 24px; align-items:center; justify-content:space-between}
@@ -244,6 +298,7 @@ dialog.party[open]{display:flex; flex-direction:column}
   .hint svg{animation:none}
   .runner.run{animation:none; left:auto; right:24px}
   .runner canvas{animation:none}
+  .rail.walking canvas{animation:none}
 }
 </style>
 <noscript><style>.reveal{opacity:1!important; transform:none!important}</style></noscript>
@@ -334,6 +389,8 @@ dialog.party[open]{display:flex; flex-direction:column}
   <section id="experience" class="reveal">
     <div class="sec-head"><span class="num">02</span><h2><span class="en">Experience</span><span class="zh">經歷</span></h2></div>
 
+    <div class="timeline" id="timeline">
+    <div class="rail" id="rail" aria-hidden="true"><i></i><canvas class="bunny-sprite" width="12" height="14"></canvas></div>
     <article class="job featured">
       <div class="job-meta">
         <span class="dates"><span class="en">Apr 2026 – Present</span><span class="zh">2026 年 4 月 – 現在</span></span>
@@ -362,6 +419,25 @@ dialog.party[open]{display:flex; flex-direction:column}
 
     <article class="job">
       <div class="job-meta">
+        <span class="dates"><span class="en">Sep 2025 – May 2026</span><span class="zh">2025 年 9 月 – 2026 年 5 月</span></span>
+        <span>Taiwan</span>
+      </div>
+      <div class="job-body">
+        <h3><span class="en">Research Collaboration — AI Content Detection</span><span class="zh">研究合作專案 — AI 內容偵測</span></h3>
+        <p class="org">BIG DATA Co., Ltd.</p>
+        <ul>
+          <li class="en">Applied FastDetectGPT (zero-shot) to benchmark detection performance across multiple AI models.</li>
+          <li class="zh">運用 FastDetectGPT(zero-shot)對多種 AI 模型進行偵測效能基準測試。</li>
+          <li class="en">Designed experiments for dataset preparation, scoring and comparative analysis.</li>
+          <li class="zh">設計資料集準備、評分與比較分析的實驗流程。</li>
+          <li class="en">Analyzed accuracy, false positives and robustness for real-world text verification, and shared insights to enhance the company's AI content detection pipeline.</li>
+          <li class="zh">分析準確率、誤報與穩健性以因應實際文本驗證情境,並提供洞察協助優化公司的 AI 內容偵測流程。</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="job-meta">
         <span class="dates"><span class="en">Jun – Aug 2025</span><span class="zh">2025 年 6–8 月</span></span>
         <span>Taiwan</span>
       </div>
@@ -382,25 +458,7 @@ dialog.party[open]{display:flex; flex-direction:column}
         </ul>
       </div>
     </article>
-
-    <article class="job">
-      <div class="job-meta">
-        <span class="dates"><span class="en">Sep 2025 – May 2026</span><span class="zh">2025 年 9 月 – 2026 年 5 月</span></span>
-        <span>Taiwan</span>
-      </div>
-      <div class="job-body">
-        <h3><span class="en">Research Collaboration — AI Content Detection</span><span class="zh">研究合作專案 — AI 內容偵測</span></h3>
-        <p class="org">BIG DATA Co., Ltd.</p>
-        <ul>
-          <li class="en">Applied FastDetectGPT (zero-shot) to benchmark detection performance across multiple AI models.</li>
-          <li class="zh">運用 FastDetectGPT(zero-shot)對多種 AI 模型進行偵測效能基準測試。</li>
-          <li class="en">Designed experiments for dataset preparation, scoring and comparative analysis.</li>
-          <li class="zh">設計資料集準備、評分與比較分析的實驗流程。</li>
-          <li class="en">Analyzed accuracy, false positives and robustness for real-world text verification, and shared insights to enhance the company's AI content detection pipeline.</li>
-          <li class="zh">分析準確率、誤報與穩健性以因應實際文本驗證情境,並提供洞察協助優化公司的 AI 內容偵測流程。</li>
-        </ul>
-      </div>
-    </article>
+    </div>
   </section>
 
   <section id="projects" class="reveal">
@@ -411,10 +469,10 @@ dialog.party[open]{display:flex; flex-direction:column}
       <ul>
         <li class="en">Fine-tuned Qwen3.5-4B with LoRA on 8,200 training examples and compared six model variants across SFT, DAgger and DPO.</li>
         <li class="zh">以 LoRA 在 8,200 筆訓練資料上微調 Qwen3.5-4B,並比較 SFT、DAgger 與 DPO 共六種模型變體。</li>
-        <li class="en">On the course-provided market engine and scenarios, achieved 69% higher average buyer returns than the best course baseline agent.</li>
-        <li class="zh">在課程提供的市場引擎與情境中,買方平均報酬比課程最佳基準 agent 高 69%。</li>
-        <li class="en">Tested prompt injection through agent chat and evaluated behavior-based defenses: 55 of 57 quotes in injection tests stayed below cost.</li>
-        <li class="zh">測試透過 agent 對話進行的 prompt injection 並評估行為式防禦:注入測試中 57 筆報價有 55 筆低於成本。</li>
+        <li class="en">On the course-provided market engine and scenarios, achieved <strong>69%</strong> higher average buyer returns than the best course baseline agent.</li>
+        <li class="zh">在課程提供的市場引擎與情境中,買方平均報酬比課程最佳基準 agent 高 <strong>69%</strong>。</li>
+        <li class="en">Tested prompt injection through agent chat and evaluated behavior-based defenses: <strong>55 of 57</strong> quotes in injection tests stayed below cost.</li>
+        <li class="zh">測試透過 agent 對話進行的 prompt injection 並評估行為式防禦:注入測試中 <strong>57 筆報價有 55 筆</strong>低於成本。</li>
       </ul>
       <div class="chips"><span class="chip">Python</span><span class="chip">LoRA</span><span class="chip">SFT / DAgger / DPO</span><span class="chip">LLM Agents</span><span class="chip">Prompt Injection</span></div>
       <a class="repo" href="https://github.com/Valentinaa0214/llm-market-agents" target="_blank" rel="noopener"><span class="en">View on GitHub →</span><span class="zh">在 GitHub 上查看 →</span></a>
@@ -615,6 +673,43 @@ dialog.party[open]{display:flex; flex-direction:column}
   $('#partyClose').addEventListener('click', () => party.close());
   party.addEventListener('click', (e) => { if (e.target === party) party.close(); });
   party.addEventListener('close', () => { frame.removeAttribute('src'); });
+
+  /* ---------- small touches ---------- */
+  // Top bar: mark the section being read (the last one whose top has passed 40% of the screen)
+  const links = [...document.querySelectorAll('.nav a')].map(a => [a, $(a.getAttribute('href'))]);
+  const timeline = $('#timeline'), rail = $('#rail'), jobs = [...timeline.querySelectorAll('.job')];
+  let queued = false, walkTimer = 0, lastP = -1;
+  function track() {
+    queued = false;
+    let current = null;
+    for (const [a, sec] of links) if (sec.getBoundingClientRect().top < innerHeight * 0.4) current = a;
+    if (scrollY > 0 && innerHeight + scrollY >= root.scrollHeight - 4) current = links[links.length - 1][0];
+    links.forEach(([a]) => {
+      a.classList.toggle('active', a === current);
+      if (a === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    // Timeline: the bunny stays near the middle of the screen while the line scrolls past
+    const b = rail.getBoundingClientRect();
+    if (!b.height) return;   // hidden on small screens
+    const p = Math.min(1, Math.max(0, (innerHeight * 0.55 - b.top) / b.height));
+    if (p === lastP) return;
+    lastP = p;
+    rail.style.setProperty('--p', p.toFixed(4));
+    const y = b.top + p * b.height;
+    jobs.forEach(j => j.classList.toggle('passed', p > 0 && j.getBoundingClientRect().top + 41 <= y + 1));
+    rail.classList.add('walking');
+    clearTimeout(walkTimer); walkTimer = setTimeout(() => rail.classList.remove('walking'), 180);
+  }
+  const queueTrack = () => { if (!queued) { queued = true; requestAnimationFrame(track); } };
+  addEventListener('scroll', queueTrack, { passive: true });
+  addEventListener('resize', queueTrack);
+  track();
+  // Cards: tell CSS where the mouse is
+  document.querySelectorAll('.proj, .card, .job.featured').forEach(el => el.addEventListener('pointermove', (e) => {
+    const b = el.getBoundingClientRect();
+    el.style.setProperty('--mx', (e.clientX - b.left) + 'px');
+    el.style.setProperty('--my', (e.clientY - b.top) + 'px');
+  }, { passive: true }));
 
   /* ---------- jelly portrait ---------- */
   // Two renderers share one input handler:
