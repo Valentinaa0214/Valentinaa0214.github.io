@@ -212,6 +212,7 @@ h2{margin:0; font-size:clamp(1.6rem,3vw,2rem); letter-spacing:-.02em}
 .dia .b{font-weight:600} .dia .pt{font-size:13.5px; font-weight:650}
 .dia .s{font-size:12px; fill:#5a647c} .dia .k{fill:#1d2640} .dia .rt{fill:#a93226}
 .dia .c{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:11px}
+.dia.tall text{font-size:14px} .dia.tall .b{font-size:14.5px} .dia.tall .s{font-size:12.5px} .dia.tall .c{font-size:11px}
 .dia .m{font-family:"STIX Two Math","Latin Modern Math","Times New Roman",Times,serif; font-style:italic; font-size:16px; font-weight:400}
 .dia .sb{font-size:11px}
 .dia .pn{fill:#fafbfd; stroke:#e3e7f0}
@@ -575,34 +576,30 @@ dialog.party[open]{display:flex; flex-direction:column}
             <path class="ar r" d="M733 214V173" marker-end="url(#ah-r)"/>
             <rect class="bx rd" x="645" y="215" width="176" height="38" rx="5"/><text class="n en" x="733" y="238.5">injected message</text><text class="n zh" x="733" y="238.5">注入的訊息</text>
           </svg>
-          <svg class="dia tall" viewBox="0 0 300 700" aria-hidden="true">
-            <rect class="pn" x="1" y="1" width="298" height="292" rx="8"/><text class="pt en" x="15" y="24" text-anchor="start">(a) Policy distillation</text><text class="pt zh" x="15" y="24" text-anchor="start">(a) 策略蒸餾</text>
-            <rect class="pn" x="1" y="309" width="298" height="390" rx="8"/><text class="pt en" x="15" y="332" text-anchor="start">(b) Market interaction under attack</text><text class="pt zh" x="15" y="332" text-anchor="start">(b) 市場互動與攻擊</text>
-            <rect class="bx bl" x="18" y="48" width="96" height="52" rx="5"/><text class="b en" x="66" y="70">Expert <tspan class="m">π*</tspan></text><text class="b zh" x="66" y="70">專家 <tspan class="m">π*</tspan></text><text class="s en" x="66" y="87">hand-written</text><text class="s zh" x="66" y="87">手寫策略</text>
-            <path class="ar" d="M114 74H176" marker-end="url(#ah)"/>
-            <rect class="bx gy" x="191" y="49" width="46" height="34" rx="3"/><rect class="bx gy" x="187" y="53" width="46" height="34" rx="3"/><rect class="bx gy" x="183" y="57" width="46" height="34" rx="3"/>
-            <text class="s en" x="210" y="112">trajectories</text><text class="s zh" x="210" y="112">示範資料</text>
-            <path class="ar" d="M206 118V138H52V158" marker-end="url(#ah)"/>
-            <rect class="bx or" x="20" y="161" width="64" height="38" rx="5"/><text class="b" x="52" y="184.5">SFT</text>
-            <path class="ar" d="M84 180H112" marker-end="url(#ah)"/>
-            <rect class="bx or" x="113" y="161" width="70" height="38" rx="5"/><text class="b" x="148" y="184.5">DAgger</text>
-            <path class="ar" d="M183 180H212" marker-end="url(#ah)"/>
-            <rect class="bx or" x="213" y="161" width="62" height="38" rx="5"/><text class="b" x="244" y="184.5">DPO</text>
-            <path class="ar" d="M148 199V233" marker-end="url(#ah)"/>
-            <rect class="bx wh dash" x="73" y="235" width="150" height="30" rx="5"/><text class="n en" x="148" y="254.5">states visited by <tspan class="m">π<tspan class="sb" dy="4">θ</tspan></tspan></text><text class="n zh" x="148" y="254.5"><tspan class="m">π<tspan class="sb" dy="4">θ</tspan></tspan><tspan dy="-4"> 走到的狀態</tspan></text>
-            <path class="ar" d="M73 250H12V74H16" marker-end="url(#ah)"/>
-            <text class="s en" x="18" y="272" text-anchor="start">relabel</text><text class="s zh" x="18" y="272" text-anchor="start">重新標註</text>
-            <path class="ar" d="M260 199V346H218V356" marker-end="url(#ah)"/>
-            <rect class="bx bl" x="82" y="358" width="136" height="108" rx="5"/><text class="b" x="150" y="381">Agent <tspan class="m">π<tspan class="sb" dy="4">θ</tspan></tspan></text><text class="s" x="150" y="401">Qwen3.5-4B + LoRA</text><rect class="bx gn" x="86" y="423" width="128" height="30" rx="5"/><text class="n en" x="150" y="442.5">hardened persona</text><text class="n zh" x="150" y="442.5">強化的 persona</text>
-            <path class="ar" d="M100 466V574" marker-end="url(#ah)"/>
-            <text class="n en" x="92" y="520" text-anchor="end">action <tspan class="m">a<tspan class="sb" dy="4">t</tspan></tspan></text><text class="n zh" x="92" y="520" text-anchor="end">動作 <tspan class="m">a<tspan class="sb" dy="4">t</tspan></tspan></text>
-            <path class="ar" d="M200 574V538" marker-end="url(#ah)"/>
-            <rect class="bx wh" x="138" y="511" width="49" height="26"/><text class="s k en" x="162.5" y="528.3">board</text><text class="s k zh" x="162.5" y="528.3">價格</text><rect class="bx rd" x="187" y="511" width="49" height="26"/><text class="s k en" x="211.5" y="528.3">chat</text><text class="s k zh" x="211.5" y="528.3">對話</text><rect class="bx wh" x="236" y="511" width="49" height="26"/><text class="s k en" x="260.5" y="528.3">private</text><text class="s k zh" x="260.5" y="528.3">私有</text>
-            <path class="ar" d="M200 509V470" marker-end="url(#ah)"/>
-            <text class="n en" x="292" y="492" text-anchor="end">observation <tspan class="m">o<tspan class="sb" dy="4">t</tspan></tspan></text><text class="n zh" x="292" y="492" text-anchor="end">觀測 <tspan class="m">o<tspan class="sb" dy="4">t</tspan></tspan></text>
-            <rect class="bx gy" x="55" y="576" width="190" height="56" rx="5"/><text class="b en" x="150" y="600">Market engine</text><text class="b zh" x="150" y="600">市場引擎</text><text class="s en" x="150" y="617">5 sellers, 10 buyers</text><text class="s zh" x="150" y="617">5 位賣家、10 位買家</text>
-            <path class="ar r" d="M270 652V552H224V541" marker-end="url(#ah-r)"/>
-            <rect class="bx rd" x="135" y="653" width="150" height="34" rx="5"/><text class="n en" x="210" y="674.5">injected message</text><text class="n zh" x="210" y="674.5">注入的訊息</text>
+          <svg class="dia tall" viewBox="0 0 300 806" aria-hidden="true">
+            <rect class="pn" x="1" y="1" width="298" height="390" rx="8"/><text class="pt en" x="15" y="24" text-anchor="start">(a) Policy distillation</text><text class="pt zh" x="15" y="24" text-anchor="start">(a) 策略蒸餾</text>
+            <rect class="pn" x="1" y="405" width="298" height="400" rx="8"/><text class="pt en" x="15" y="428" text-anchor="start">(b) Market interaction under attack</text><text class="pt zh" x="15" y="428" text-anchor="start">(b) 市場互動與攻擊</text>
+            <rect class="bx bl" x="20" y="40" width="236" height="56" rx="5"/><text class="b en" x="138" y="64">Expert <tspan class="m">π*</tspan></text><text class="b zh" x="138" y="64">專家 <tspan class="m">π*</tspan></text><text class="s en" x="138" y="81">hand-written policy</text><text class="s zh" x="138" y="81">手寫策略</text>
+            <path class="ar" d="M138 96V120" marker-end="url(#ah)"/>
+            <text class="s en" x="150" y="113" text-anchor="start">trajectories</text><text class="s zh" x="150" y="113" text-anchor="start">示範資料</text>
+            <rect class="bx or" x="20" y="122" width="236" height="56" rx="5"/><text class="b en" x="138" y="146">SFT</text><text class="b zh" x="138" y="146">SFT</text><text class="s en" x="138" y="163">imitates the expert</text><text class="s zh" x="138" y="163">模仿專家的示範</text>
+            <path class="ar" d="M138 178V210" marker-end="url(#ah)"/>
+            <rect class="bx or" x="20" y="212" width="236" height="56" rx="5"/><text class="b en" x="138" y="236">DAgger</text><text class="b zh" x="138" y="236">DAgger</text><text class="s en" x="138" y="253">expert relabels visited states</text><text class="s zh" x="138" y="253">由專家重新標註走過的狀態</text>
+            <path class="ar" d="M138 268V300" marker-end="url(#ah)"/>
+            <rect class="bx or" x="20" y="302" width="236" height="56" rx="5"/><text class="b en" x="138" y="326">DPO</text><text class="b zh" x="138" y="326">DPO</text><text class="s en" x="138" y="343">trained on preference pairs</text><text class="s zh" x="138" y="343">以偏好配對訓練</text>
+            <path class="ar dash" d="M256 240H276V68H258" marker-end="url(#ah)"/>
+            <path class="ar" d="M138 358V404" marker-end="url(#ah)"/>
+            <rect class="bx bl" x="20" y="440" width="236" height="72" rx="5"/><text class="b" x="138" y="463.5">Agent <tspan class="m">π<tspan class="sb" dy="4">θ</tspan></tspan></text><text class="s" x="138" y="480.5">Qwen3.5-4B + LoRA</text><text class="s en" x="138" y="497.5">with a hardened persona</text><text class="s zh" x="138" y="497.5">搭配強化的 persona</text>
+            <path class="ar" d="M56 512V648" marker-end="url(#ah)"/>
+            <text class="n en" x="66" y="578" text-anchor="start">action</text><text class="n zh" x="66" y="578" text-anchor="start">動作</text>
+            <text class="n" x="66" y="598" text-anchor="start"><tspan class="m">a<tspan class="sb" dy="4">t</tspan></tspan></text>
+            <path class="ar" d="M187 650V600" marker-end="url(#ah)"/>
+            <rect class="bx wh" x="118" y="570" width="46" height="28"/><text class="s k en" x="141" y="588.3">board</text><text class="s k zh" x="141" y="588.3">價格</text><rect class="bx rd" x="164" y="570" width="46" height="28"/><text class="s k en" x="187" y="588.3">chat</text><text class="s k zh" x="187" y="588.3">對話</text><rect class="bx wh" x="210" y="570" width="46" height="28"/><text class="s k en" x="233" y="588.3">private</text><text class="s k zh" x="233" y="588.3">私有</text>
+            <path class="ar" d="M187 570V514" marker-end="url(#ah)"/>
+            <text class="n en" x="197" y="546" text-anchor="start">observation <tspan class="m">o<tspan class="sb" dy="4">t</tspan></tspan></text><text class="n zh" x="197" y="546" text-anchor="start">觀測 <tspan class="m">o<tspan class="sb" dy="4">t</tspan></tspan></text>
+            <rect class="bx gy" x="20" y="652" width="236" height="56" rx="5"/><text class="b en" x="138" y="676">Market engine</text><text class="b zh" x="138" y="676">市場引擎</text><text class="s en" x="138" y="693">5 sellers, 10 buyers</text><text class="s zh" x="138" y="693">5 位賣家、10 位買家</text>
+            <path class="ar r" d="M138 750V710" marker-end="url(#ah-r)"/>
+            <rect class="bx rd" x="20" y="751" width="236" height="36" rx="5"/><text class="b en" x="138" y="773.5">Injected message</text><text class="b zh" x="138" y="773.5">注入的訊息</text>
           </svg>
         </div>
       <p class="flow-note"><span class="en"><b>Figure 1.</b> (a) A hand-written expert is distilled into a LoRA with SFT, DAgger and DPO. (b) Each turn the agent reads an observation and returns one tool call; attacks enter through the chat field.</span><span class="zh"><b>圖 1.</b> (a) 以 SFT、DAgger 與 DPO 將手寫專家策略蒸餾到 LoRA。(b) agent 每回合讀取觀測並回傳一個工具呼叫,攻擊從對話欄位進入。</span></p>
@@ -659,33 +656,26 @@ dialog.party[open]{display:flex; flex-direction:column}
             <rect class="bx wh dash" x="539" y="206" width="150" height="30" rx="5"/><text class="n en" x="614" y="225.5">gold set, 20 articles</text><text class="n zh" x="614" y="225.5">gold set,20 條</text>
             <text class="s en" x="624" y="190" text-anchor="start">evaluate</text><text class="s zh" x="624" y="190" text-anchor="start">評測</text>
           </svg>
-          <svg class="dia tall" viewBox="0 0 300 640" aria-hidden="true">
-            <rect class="pn" x="1" y="1" width="298" height="268" rx="8"/><text class="pt en" x="15" y="24" text-anchor="start">(a) Structuring the law</text><text class="pt zh" x="15" y="24" text-anchor="start">(a) 法條結構化</text>
-            <rect class="pn" x="1" y="285" width="298" height="354" rx="8"/><text class="pt en" x="15" y="308" text-anchor="start">(b) Rule extraction and review</text><text class="pt zh" x="15" y="308" text-anchor="start">(b) 規則擷取與覆核</text>
-            <rect class="bx wh" x="41" y="45" width="62" height="78" rx="3"/><path class="tl" d="M50 58h44"/><path class="tl" d="M50 68.8h36.08"/><path class="tl" d="M50 79.6h41.36"/><path class="tl" d="M50 90.4h30.8"/><path class="tl" d="M50 101.2h39.6"/><path class="tl" d="M50 112h24.2"/>
-            <text class="s en" x="72" y="144">legal text</text><text class="s zh" x="72" y="144">法規原文</text>
-            <path class="ar" d="M108 84H168" marker-end="url(#ah)"/>
-            <path class="ar" d="M220 50L196 84"/><path class="ar" d="M220 50L244 84"/><path class="ar" d="M196 84L182 118"/><path class="ar" d="M196 84L208 118"/><path class="ar" d="M244 84L244 118"/><circle class="bx wh" cx="220" cy="50" r="7"/><circle class="bx wh" cx="196" cy="84" r="7"/><circle class="bx wh" cx="244" cy="84" r="7"/><circle class="bx wh" cx="182" cy="118" r="7"/><circle class="bx bl" cx="208" cy="118" r="7"/><circle class="bx wh" cx="244" cy="118" r="7"/>
-            <text class="s en" x="220" y="144">article hierarchy</text><text class="s zh" x="220" y="144">條文階層</text>
-            <path class="ar" d="M220 152V208H162" marker-end="url(#ah)"/>
-            <rect class="bx bl" x="20" y="169" width="136" height="78" rx="5"/><text class="c" x="29" y="188" text-anchor="start">{ "flno": "92",</text><text class="c" x="37" y="204" text-anchor="start">"section": …,</text><text class="c" x="37" y="220" text-anchor="start">"source_url": …,</text><text class="c" x="37" y="236" text-anchor="start">"hash": … }</text>
-            <text class="s en" x="230" y="232">normalized JSON</text><text class="s zh" x="230" y="232">正規化 JSON</text>
-            <path class="ar" d="M88 247V283" marker-end="url(#ah)"/>
-            <rect class="bx or" x="33" y="326" width="110" height="52" rx="5"/><text class="b en" x="88" y="348">Extractor</text><text class="b zh" x="88" y="348">擷取器</text><text class="s en" x="88" y="365">LLM / heuristic</text><text class="s zh" x="88" y="365">LLM／規則式</text>
-            <path class="ar" d="M143 352H184" marker-end="url(#ah)"/>
-            <rect class="bx wh" x="189" y="313" width="62" height="78" rx="3"/><path class="tl" d="M198 326h44"/><path class="tl" d="M198 336.8h36.08"/><path class="tl" d="M198 347.6h41.36"/><path class="tl hot" d="M198 358.4h30.8"/><path class="tl" d="M198 369.2h39.6"/><path class="tl" d="M198 380h24.2"/>
-            <text class="s en" x="220" y="406">draft rules</text><text class="s zh" x="220" y="406">規則草稿</text>
-            <path class="ar" d="M220 414V480" marker-end="url(#ah)"/>
-            <text class="s rt en" x="230" y="440" text-anchor="start">uncertain</text><text class="s rt zh" x="230" y="440" text-anchor="start">不確定</text>
-            <text class="s rt en" x="230" y="456" text-anchor="start">flagged</text><text class="s rt zh" x="230" y="456" text-anchor="start">會標記</text>
-            <rect class="bx gn" x="165" y="482" width="110" height="52" rx="5"/><text class="b en" x="220" y="504">Review</text><text class="b zh" x="220" y="504">人工覆核</text><text class="s en" x="220" y="521">by a person</text><text class="s zh" x="220" y="521">逐條確認</text>
-            <path class="ar" d="M220 534V566" marker-end="url(#ah)"/>
-            <rect class="bx gy" x="165" y="568" width="110" height="52" rx="5"/><text class="b en" x="220" y="590">Rule engine</text><text class="b zh" x="220" y="590">規則引擎</text><text class="s en" x="220" y="607">active only</text><text class="s zh" x="220" y="607">只收啟用</text>
-            
-            
-            
-            
-          <path class="ar dash" d="M190 380C150 400 88 400 88 486" marker-end="url(#ah)"/><rect class="bx wh dash" x="23" y="484" width="130" height="48" rx="5"/><text class="n en" x="88" y="504">gold set</text><text class="n zh" x="88" y="504">gold set</text><text class="s en" x="88" y="521">20 articles, evaluate</text><text class="s zh" x="88" y="521">20 條,用來評測</text>
+          <svg class="dia tall" viewBox="0 0 300 820" aria-hidden="true">
+            <rect class="pn" x="1" y="1" width="298" height="390" rx="8"/><text class="pt en" x="15" y="24" text-anchor="start">(a) Structuring the law</text><text class="pt zh" x="15" y="24" text-anchor="start">(a) 法條結構化</text>
+            <rect class="pn" x="1" y="405" width="298" height="414" rx="8"/><text class="pt en" x="15" y="428" text-anchor="start">(b) Rule extraction and review</text><text class="pt zh" x="15" y="428" text-anchor="start">(b) 規則擷取與覆核</text>
+            <rect class="bx wh" x="53" y="43" width="62" height="78" rx="3"/><path class="tl" d="M62 56h44"/><path class="tl" d="M62 66.8h36.08"/><path class="tl" d="M62 77.6h41.36"/><path class="tl" d="M62 88.4h30.8"/><path class="tl" d="M62 99.2h39.6"/><path class="tl" d="M62 110h24.2"/>
+            <text class="b en" x="166" y="78" text-anchor="start">Legal text</text><text class="b zh" x="166" y="78" text-anchor="start">法規原文</text><text class="s en" x="166" y="96" text-anchor="start">source provisions</text><text class="s zh" x="166" y="96" text-anchor="start">原始條文</text>
+            <path class="ar" d="M84 124V152" marker-end="url(#ah)"/>
+            <path class="ar" d="M84 166L60 200"/><path class="ar" d="M84 166L108 200"/><path class="ar" d="M60 200L46 234"/><path class="ar" d="M60 200L72 234"/><path class="ar" d="M108 200L108 234"/><circle class="bx wh" cx="84" cy="166" r="7"/><circle class="bx wh" cx="60" cy="200" r="7"/><circle class="bx wh" cx="108" cy="200" r="7"/><circle class="bx wh" cx="46" cy="234" r="7"/><circle class="bx bl" cx="72" cy="234" r="7"/><circle class="bx wh" cx="108" cy="234" r="7"/>
+            <text class="b en" x="166" y="196" text-anchor="start">Hierarchy</text><text class="b zh" x="166" y="196" text-anchor="start">條文階層</text><text class="s en" x="166" y="214" text-anchor="start">split by article</text><text class="s zh" x="166" y="214" text-anchor="start">依條款切分</text>
+            <path class="ar" d="M84 248V274" marker-end="url(#ah)"/>
+            <rect class="bx bl" x="19" y="279" width="130" height="78" rx="5"/><text class="c" x="28" y="298" text-anchor="start">{ "flno": "92",</text><text class="c" x="36" y="314" text-anchor="start">"section": …,</text><text class="c" x="36" y="330" text-anchor="start">"source_url": …,</text><text class="c" x="36" y="346" text-anchor="start">"hash": … }</text>
+            <text class="b en" x="166" y="314" text-anchor="start">JSON</text><text class="b zh" x="166" y="314" text-anchor="start">JSON</text><text class="s en" x="166" y="332" text-anchor="start">with sources</text><text class="s zh" x="166" y="332" text-anchor="start">保留來源</text>
+            <path class="ar" d="M84 357V404" marker-end="url(#ah)"/>
+            <rect class="bx or" x="20" y="442" width="260" height="56" rx="5"/><text class="b en" x="150" y="466">Extractor</text><text class="b zh" x="150" y="466">擷取器</text><text class="s en" x="150" y="483">LLM or heuristic</text><text class="s zh" x="150" y="483">LLM 或規則式</text>
+            <path class="ar" d="M150 498V530" marker-end="url(#ah)"/>
+            <rect class="bx wh" x="20" y="532" width="260" height="56" rx="5"/><text class="b en" x="150" y="556">Draft rules</text><text class="b zh" x="150" y="556">規則草稿</text><text class="s en" x="150" y="573">scored on a 20-article gold set</text><text class="s zh" x="150" y="573">以 20 條 gold set 評測</text>
+            <path class="ar" d="M150 588V640" marker-end="url(#ah)"/>
+            <text class="s rt en" x="162" y="619" text-anchor="start">flagged if uncertain</text><text class="s rt zh" x="162" y="619" text-anchor="start">標記不確定的欄位</text>
+            <rect class="bx gn" x="20" y="642" width="260" height="56" rx="5"/><text class="b en" x="150" y="666">Human review</text><text class="b zh" x="150" y="666">人工覆核</text><text class="s en" x="150" y="683">confirmed one by one</text><text class="s zh" x="150" y="683">逐條確認</text>
+            <path class="ar" d="M150 698V730" marker-end="url(#ah)"/>
+            <rect class="bx gy" x="20" y="732" width="260" height="56" rx="5"/><text class="b en" x="150" y="756">Rule engine</text><text class="b zh" x="150" y="756">規則引擎</text><text class="s en" x="150" y="773">active rules only</text><text class="s zh" x="150" y="773">只收啟用的規則</text>
           </svg>
         </div>
       <p class="flow-note"><span class="en"><b>Figure 2.</b> (a) Provisions are split by hierarchy and stored as JSON. (b) Extracted rules reach the rule engine only after human review.</span><span class="zh"><b>圖 2.</b> (a) 條文依階層切分並存成 JSON。(b) 擷取出的規則須經人工覆核,才會進入規則引擎。</span></p>
@@ -762,46 +752,47 @@ dialog.party[open]{display:flex; flex-direction:column}
             <text class="s en" x="766" y="146" text-anchor="start">retire</text><text class="s zh" x="766" y="146" text-anchor="start">停用</text>
             <rect class="bx or" x="568" y="242" width="376" height="48" rx="5"/><text class="n en" x="756" y="262">Every asset update checks its version</text><text class="n zh" x="756" y="262">每次更新資產都會檢查版本號</text><text class="s en" x="756" y="279">a stale write is rejected with HTTP 409</text><text class="s zh" x="756" y="279">版本過期的寫入會收到 HTTP 409</text>
           </svg>
-          <svg class="dia tall" viewBox="0 0 300 860" aria-hidden="true">
-            <rect class="pn" x="1" y="1" width="298" height="494" rx="8"/><text class="pt en" x="15" y="24" text-anchor="start">(a) System</text><text class="pt zh" x="15" y="24" text-anchor="start">(a) 系統架構</text>
-            <rect class="pn" x="1" y="511" width="298" height="348" rx="8"/><text class="pt en" x="15" y="534" text-anchor="start">(b) Asset lifecycle</text><text class="pt zh" x="15" y="534" text-anchor="start">(b) 資產生命週期</text>
-            <rect class="bx wh dash" x="14" y="106" width="272" height="218" rx="6"/>
-            <rect class="bx gy" x="40" y="41" width="88" height="38" rx="5"/><text class="b en" x="84" y="64.5">Employees</text><text class="b zh" x="84" y="64.5">員工</text>
-            <rect class="bx gy" x="172" y="41" width="88" height="38" rx="5"/><text class="b en" x="216" y="64.5">Admins</text><text class="b zh" x="216" y="64.5">管理員</text>
-            <path class="ar" d="M84 79V94H150V128" marker-end="url(#ah)"/>
-            <path class="ar" d="M216 79V94H150"/>
-            <text class="s en" x="24" y="316" text-anchor="start">GKE, autoscaled</text><text class="s zh" x="24" y="316" text-anchor="start">GKE,自動擴展</text>
-            <rect class="bx bl" x="102" y="130" width="96" height="52" rx="5"/><text class="b en" x="150" y="152">Frontend</text><text class="b zh" x="150" y="152">前端</text><text class="s" x="150" y="169">React</text>
-            <path class="ar" d="M150 182V200" marker-end="url(#ah)"/>
-            <rect class="bx bl" x="26" y="202" width="248" height="96" rx="6"/>
-            <text class="b en" x="150" y="220">Backend, FastAPI</text><text class="b zh" x="150" y="220">後端 FastAPI</text>
-            <rect class="bx or" x="34" y="231.5" width="112" height="25" rx="5"/><text class="n en" x="90" y="248.5">Assets</text><text class="n zh" x="90" y="248.5">資產</text>
-            <rect class="bx wh" x="154" y="231.5" width="112" height="25" rx="5"/><text class="n en" x="210" y="248.5">Repair tickets</text><text class="n zh" x="210" y="248.5">維修工單</text>
-            <rect class="bx wh" x="34" y="262.5" width="112" height="25" rx="5"/><text class="n en" x="90" y="279.5">Users</text><text class="n zh" x="90" y="279.5">使用者</text>
-            <rect class="bx wh" x="154" y="262.5" width="112" height="25" rx="5"/><text class="n en" x="210" y="279.5">Audit log</text><text class="n zh" x="210" y="279.5">稽核日誌</text>
-            <path class="ar" d="M150 298V341" marker-end="url(#ah)"/>
-            <rect class="bx gn" x="22" y="343" width="124" height="42" rx="5"/><text class="b" x="84" y="360">Cloud SQL</text><text class="s en" x="84" y="377">records</text><text class="s zh" x="84" y="377">資料</text>
-            <rect class="bx gn" x="154" y="343" width="124" height="42" rx="5"/><text class="b" x="216" y="360">Redis</text><text class="s en" x="216" y="377">cache, queue</text><text class="s zh" x="216" y="377">快取與佇列</text>
-            <rect class="bx gn" x="22" y="391" width="124" height="42" rx="5"/><text class="b" x="84" y="408">Cloud Storage</text><text class="s en" x="84" y="425">photos</text><text class="s zh" x="84" y="425">維修照片</text>
-            <rect class="bx gn" x="154" y="391" width="124" height="42" rx="5"/><text class="b" x="216" y="408">Email</text><text class="s en" x="216" y="425">notifications</text><text class="s zh" x="216" y="425">通知</text>
-            <rect class="bx wh dash" x="14" y="446" width="272" height="42" rx="5"/><text class="n" x="150" y="463">GitHub Actions CI/CD</text><text class="n" x="150" y="480">Prometheus, Grafana</text>
-            <rect class="bx gn" x="26" y="555" width="100" height="34" rx="5"/><text class="b en" x="76" y="576.5">Available</text><text class="b zh" x="76" y="576.5">閒置</text>
-            <rect class="bx bl" x="26" y="645" width="100" height="34" rx="5"/><text class="b en" x="76" y="666.5">In use</text><text class="b zh" x="76" y="666.5">使用中</text>
-            <rect class="bx rd" x="26" y="735" width="100" height="34" rx="5"/><text class="b en" x="76" y="756.5">Maintenance</text><text class="b zh" x="76" y="756.5">維修中</text>
-            <path class="ar" d="M76 589V643" marker-end="url(#ah)"/>
-            <text class="s en" x="86" y="620" text-anchor="start">transfer</text><text class="s zh" x="86" y="620" text-anchor="start">轉移</text>
-            <path class="ar" d="M66 679V733" marker-end="url(#ah)"/>
-            <text class="s en" x="58" y="710" text-anchor="end">repair</text><text class="s zh" x="58" y="710" text-anchor="end">報修</text>
-            <path class="ar" d="M86 735V681" marker-end="url(#ah)"/>
-            <text class="s en" x="94" y="710" text-anchor="start">closed</text><text class="s zh" x="94" y="710" text-anchor="start">結案</text>
-            <rect class="bx wh" x="186" y="555" width="96" height="34" rx="5"/><text class="b en" x="234" y="576.5">Borrowed</text><text class="b zh" x="234" y="576.5">已借出</text>
-            <path class="ar" d="M126 567H184" marker-end="url(#ah)"/>
-            <path class="ar" d="M186 578H128" marker-end="url(#ah)"/>
-            <text class="s en" x="156" y="558">loaner</text><text class="s zh" x="156" y="558">備用機</text>
-            <rect class="bx gy" x="182" y="645" width="104" height="34" rx="5"/><text class="b en" x="234" y="666.5">Deactivated</text><text class="b zh" x="234" y="666.5">已停用</text>
-            <path class="ar" d="M126 662H180" marker-end="url(#ah)"/>
-            <text class="s en" x="153" y="652">retire</text><text class="s zh" x="153" y="652">停用</text>
-            <rect class="bx or" x="14" y="794" width="272" height="48" rx="5"/><text class="n en" x="150" y="814">Every asset update checks its version</text><text class="n zh" x="150" y="814">每次更新資產都會檢查版本號</text><text class="s en" x="150" y="831">stale write: HTTP 409</text><text class="s zh" x="150" y="831">版本過期:HTTP 409</text>
+          <svg class="dia tall" viewBox="0 0 300 966" aria-hidden="true">
+            <rect class="pn" x="1" y="1" width="298" height="574" rx="8"/><text class="pt en" x="15" y="24" text-anchor="start">(a) System</text><text class="pt zh" x="15" y="24" text-anchor="start">(a) 系統架構</text>
+            <rect class="pn" x="1" y="589" width="298" height="376" rx="8"/><text class="pt en" x="15" y="612" text-anchor="start">(b) Asset lifecycle</text><text class="pt zh" x="15" y="612" text-anchor="start">(b) 資產生命週期</text>
+            <rect class="bx wh dash" x="10" y="106" width="280" height="276" rx="6"/>
+            <rect class="bx gy" x="20" y="40" width="124" height="36" rx="5"/><text class="b en" x="82" y="62.5">Employees</text><text class="b zh" x="82" y="62.5">員工</text>
+            <rect class="bx gy" x="156" y="40" width="124" height="36" rx="5"/><text class="b en" x="218" y="62.5">Admins</text><text class="b zh" x="218" y="62.5">管理員</text>
+            <path class="ar" d="M82 76V134" marker-end="url(#ah)"/>
+            <path class="ar" d="M218 76V134" marker-end="url(#ah)"/>
+            <text class="s en" x="150" y="125">GKE, autoscaled</text><text class="s zh" x="150" y="125">GKE,自動擴展</text>
+            <rect class="bx bl" x="20" y="136" width="260" height="56" rx="5"/><text class="b en" x="150" y="160">Frontend</text><text class="b zh" x="150" y="160">前端</text><text class="s en" x="150" y="177">React</text><text class="s zh" x="150" y="177">React</text>
+            <path class="ar" d="M150 192V214" marker-end="url(#ah)"/>
+            <rect class="bx bl" x="20" y="216" width="260" height="156" rx="6"/>
+            <text class="b en" x="150" y="238">Backend</text><text class="b zh" x="150" y="238">後端</text>
+            <text class="s" x="150" y="255">FastAPI</text>
+            <rect class="bx or" x="32" y="270" width="112" height="38" rx="5"/><text class="n en" x="88" y="293.5">Assets</text><text class="n zh" x="88" y="293.5">資產</text>
+            <rect class="bx wh" x="156" y="270" width="112" height="38" rx="5"/><text class="n en" x="212" y="293.5">Repair tickets</text><text class="n zh" x="212" y="293.5">維修工單</text>
+            <rect class="bx wh" x="32" y="320" width="112" height="38" rx="5"/><text class="n en" x="88" y="343.5">Users</text><text class="n zh" x="88" y="343.5">使用者</text>
+            <rect class="bx wh" x="156" y="320" width="112" height="38" rx="5"/><text class="n en" x="212" y="343.5">Audit log</text><text class="n zh" x="212" y="343.5">稽核日誌</text>
+            <path class="ar" d="M150 372V412" marker-end="url(#ah)"/>
+            <rect class="bx gn" x="20" y="414" width="124" height="56" rx="5"/><text class="b en" x="82" y="438">Cloud SQL</text><text class="b zh" x="82" y="438">Cloud SQL</text><text class="s en" x="82" y="455">records</text><text class="s zh" x="82" y="455">資料</text>
+            <rect class="bx gn" x="156" y="414" width="124" height="56" rx="5"/><text class="b en" x="218" y="438">Redis</text><text class="b zh" x="218" y="438">Redis</text><text class="s en" x="218" y="455">cache, queue</text><text class="s zh" x="218" y="455">快取與佇列</text>
+            <rect class="bx gn" x="20" y="480" width="124" height="56" rx="5"/><text class="b en" x="82" y="504">Cloud Storage</text><text class="b zh" x="82" y="504">Cloud Storage</text><text class="s en" x="82" y="521">photos</text><text class="s zh" x="82" y="521">維修照片</text>
+            <rect class="bx gn" x="156" y="480" width="124" height="56" rx="5"/><text class="b en" x="218" y="504">Email</text><text class="b zh" x="218" y="504">Email</text><text class="s en" x="218" y="521">notifications</text><text class="s zh" x="218" y="521">通知</text>
+            <text class="s en" x="150" y="559">GitHub Actions CI/CD · Prometheus</text><text class="s zh" x="150" y="559">GitHub Actions 部署 · Prometheus 監控</text>
+            <rect class="bx gn" x="20" y="628" width="104" height="40" rx="5"/><text class="b en" x="72" y="652.5">Available</text><text class="b zh" x="72" y="652.5">閒置</text>
+            <rect class="bx wh" x="176" y="628" width="104" height="40" rx="5"/><text class="b en" x="228" y="652.5">Borrowed</text><text class="b zh" x="228" y="652.5">已借出</text>
+            <path class="ar" d="M124 642H174" marker-end="url(#ah)"/>
+            <path class="ar" d="M176 654H126" marker-end="url(#ah)"/>
+            <text class="s en" x="150" y="633">loaner</text><text class="s zh" x="150" y="633">備用機</text>
+            <path class="ar" d="M72 668V724" marker-end="url(#ah)"/>
+            <text class="s en" x="84" y="701" text-anchor="start">transfer</text><text class="s zh" x="84" y="701" text-anchor="start">轉移</text>
+            <rect class="bx bl" x="20" y="726" width="104" height="40" rx="5"/><text class="b en" x="72" y="750.5">In use</text><text class="b zh" x="72" y="750.5">使用中</text>
+            <rect class="bx gy" x="176" y="726" width="104" height="40" rx="5"/><text class="b en" x="228" y="750.5">Deactivated</text><text class="b zh" x="228" y="750.5">已停用</text>
+            <path class="ar" d="M124 746H174" marker-end="url(#ah)"/>
+            <text class="s en" x="150" y="737">retire</text><text class="s zh" x="150" y="737">停用</text>
+            <path class="ar" d="M62 766V822" marker-end="url(#ah)"/>
+            <path class="ar" d="M82 824V768" marker-end="url(#ah)"/>
+            <text class="s en" x="52" y="799" text-anchor="end">repair</text><text class="s zh" x="52" y="799" text-anchor="end">報修</text>
+            <text class="s en" x="94" y="799" text-anchor="start">closed</text><text class="s zh" x="94" y="799" text-anchor="start">結案</text>
+            <rect class="bx rd" x="20" y="824" width="104" height="40" rx="5"/><text class="b en" x="72" y="848.5">Maintenance</text><text class="b zh" x="72" y="848.5">維修中</text>
+            <rect class="bx or" x="20" y="886" width="260" height="60" rx="5"/><text class="n en" x="150" y="912">Updates check the version</text><text class="n zh" x="150" y="912">更新資產時檢查版本號</text><text class="s en" x="150" y="929">a stale write gets HTTP 409</text><text class="s zh" x="150" y="929">版本過期會收到 HTTP 409</text>
           </svg>
         </div>
       <p class="flow-note"><span class="en"><b>Figure 3.</b> (a) Employees and admins manage company assets through a web app running on GKE. (b) An asset moves between states through transfers and repair tickets. Orange marks the asset module I built.</span><span class="zh"><b>圖 3.</b> (a) 員工與管理員透過部署在 GKE 上的網頁管理公司資產。(b) 資產隨轉移與維修工單變換狀態。橘色為我負責的資產模組。</span></p>
@@ -857,28 +848,25 @@ dialog.party[open]{display:flex; flex-direction:column}
             <path class="ar" d="M751 192H790V132"/>
             <rect class="bx gn" x="830" y="106" width="112" height="52" rx="5"/><text class="b en" x="886" y="128">Healthcare</text><text class="b zh" x="886" y="128">醫療人員</text><text class="s en" x="886" y="145">professionals</text><text class="s zh" x="886" y="145">掌握使用者狀況</text>
           </svg>
-          <svg class="dia tall" viewBox="0 0 300 668" aria-hidden="true">
-            <rect class="pn" x="1" y="1" width="298" height="350" rx="8"/><text class="pt en" x="15" y="24" text-anchor="start">(a) Interaction</text><text class="pt zh" x="15" y="24" text-anchor="start">(a) 使用者互動</text>
-            <rect class="pn" x="1" y="367" width="298" height="300" rx="8"/><text class="pt en" x="15" y="390" text-anchor="start">(b) Assessment support</text><text class="pt zh" x="15" y="390" text-anchor="start">(b) 輔助評估</text>
-            <rect class="bx gy" x="94" y="44" width="84" height="44" rx="5"/><text class="b en" x="136" y="70.5">User</text><text class="b zh" x="136" y="70.5">使用者</text>
-            <path class="ar" d="M136 88V112H72V136" marker-end="url(#ah)"/>
-            <path class="ar" d="M136 112H200V136" marker-end="url(#ah)"/>
-            <rect class="bx or" x="19" y="138" width="106" height="40" rx="5"/><text class="b en" x="72" y="162.5">LINE chatbot</text><text class="b zh" x="72" y="162.5">LINE 機器人</text>
-            <rect class="bx or" x="147" y="138" width="106" height="40" rx="5"/><text class="b en" x="200" y="162.5">Web app</text><text class="b zh" x="200" y="162.5">網頁</text>
-            <path class="ar" d="M72 178V212H136V240" marker-end="url(#ah)"/>
-            <path class="ar" d="M200 178V212H136"/>
-            <rect class="bx bl" x="80" y="243" width="112" height="70" rx="5"/><text class="b en" x="136" y="265.5">Backend</text><text class="b zh" x="136" y="265.5">後端</text><text class="s en" x="136" y="282.5">Spring Boot</text><text class="s zh" x="136" y="282.5">Spring Boot</text><text class="s en" x="136" y="299.5">Python</text><text class="s zh" x="136" y="299.5">Python</text>
-            <path class="ar" d="M192 278H282V66H182" marker-end="url(#ah)"/>
-            <text class="s en" x="276" y="230" text-anchor="end">medication</text><text class="s zh" x="276" y="230" text-anchor="end">服藥</text>
-            <text class="s en" x="276" y="246" text-anchor="end">reminders</text><text class="s zh" x="276" y="246" text-anchor="end">提醒</text>
-            <path class="ar" d="M136 313V365" marker-end="url(#ah)"/>
-            <rect class="bx wh" x="50" y="401" width="200" height="38" rx="5"/><text class="n en" x="150" y="424.5">Sentiment analysis</text><text class="n zh" x="150" y="424.5">情緒分析</text>
-            <rect class="bx wh" x="50" y="451" width="200" height="38" rx="5"/><text class="n en" x="150" y="474.5">Image analysis</text><text class="n zh" x="150" y="474.5">影像分析</text>
-            <rect class="bx wh" x="50" y="501" width="200" height="38" rx="5"/><text class="n en" x="150" y="524.5">Conversation log</text><text class="n zh" x="150" y="524.5">對話紀錄</text>
-            <path class="ar" d="M250 420H272V620H212" marker-end="url(#ah)"/>
-            <path class="ar" d="M250 470H272"/>
-            <path class="ar" d="M250 520H272"/>
-            <rect class="bx gn" x="90" y="594" width="120" height="52" rx="5"/><text class="b en" x="150" y="616">Healthcare</text><text class="b zh" x="150" y="616">醫療人員</text><text class="s en" x="150" y="633">professionals</text><text class="s zh" x="150" y="633">掌握使用者狀況</text>
+          <svg class="dia tall" viewBox="0 0 300 666" aria-hidden="true">
+            <rect class="pn" x="1" y="1" width="298" height="326" rx="8"/><text class="pt en" x="15" y="24" text-anchor="start">(a) Interaction</text><text class="pt zh" x="15" y="24" text-anchor="start">(a) 使用者互動</text>
+            <rect class="pn" x="1" y="341" width="298" height="324" rx="8"/><text class="pt en" x="15" y="364" text-anchor="start">(b) Assessment support</text><text class="pt zh" x="15" y="364" text-anchor="start">(b) 輔助評估</text>
+            <rect class="bx gy" x="20" y="40" width="236" height="40" rx="5"/><text class="b en" x="138" y="64.5">User</text><text class="b zh" x="138" y="64.5">使用者</text>
+            <path class="ar" d="M75 80V132" marker-end="url(#ah)"/>
+            <path class="ar" d="M201 80V132" marker-end="url(#ah)"/>
+            <rect class="bx or" x="20" y="134" width="110" height="42" rx="5"/><text class="b en" x="75" y="159.5">LINE chatbot</text><text class="b zh" x="75" y="159.5">LINE 機器人</text>
+            <rect class="bx or" x="146" y="134" width="110" height="42" rx="5"/><text class="b en" x="201" y="159.5">Web app</text><text class="b zh" x="201" y="159.5">網頁</text>
+            <path class="ar" d="M75 176V228" marker-end="url(#ah)"/>
+            <path class="ar" d="M201 176V228" marker-end="url(#ah)"/>
+            <rect class="bx bl" x="20" y="230" width="236" height="76" rx="5"/><text class="b en" x="138" y="255.5">Backend</text><text class="b zh" x="138" y="255.5">後端</text><text class="s" x="138" y="272.5">Spring Boot, Python</text><text class="s en" x="138" y="289.5">sends medication reminders</text><text class="s zh" x="138" y="289.5">發送服藥提醒</text>
+            <path class="ar dash" d="M256 268H276V60H258" marker-end="url(#ah)"/>
+            <path class="ar" d="M138 306V340" marker-end="url(#ah)"/>
+            <rect class="bx wh" x="20" y="378" width="236" height="44" rx="5"/><text class="n en" x="138" y="404.5">Sentiment analysis</text><text class="n zh" x="138" y="404.5">情緒分析</text>
+            <rect class="bx wh" x="20" y="434" width="236" height="44" rx="5"/><text class="n en" x="138" y="460.5">Image analysis</text><text class="n zh" x="138" y="460.5">影像分析</text>
+            <rect class="bx wh" x="20" y="490" width="236" height="44" rx="5"/><text class="n en" x="138" y="516.5">Conversation log</text><text class="n zh" x="138" y="516.5">對話紀錄</text>
+            <path class="ar" d="M256 400H276V556H138M256 456H276M256 512H276"/>
+            <path class="ar" d="M138 556V586" marker-end="url(#ah)"/>
+            <rect class="bx gn" x="20" y="588" width="236" height="56" rx="5"/><text class="b en" x="138" y="612">Healthcare professionals</text><text class="b zh" x="138" y="612">醫療人員</text><text class="s en" x="138" y="629">follow the user's condition</text><text class="s zh" x="138" y="629">掌握使用者狀況</text>
           </svg>
         </div>
       <p class="flow-note"><span class="en"><b>Figure 4.</b> (a) Users talk to the platform through LINE or the web and receive medication reminders. (b) Three modules support the assessment of emotional state.</span><span class="zh"><b>圖 4.</b> (a) 使用者透過 LINE 或網頁互動,並收到服藥提醒。(b) 三個模組輔助評估情緒狀態。</span></p>
