@@ -22,9 +22,14 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth; scroll-padding-top:80px}
 html,body{overflow-x:clip}
+/* Chinese text: PingFang on Apple devices; elsewhere this Noto Sans TC subset, which holds only the characters on this page */
+@font-face{
+  font-family:"Site TC"; src:url(assets/fonts/noto-sans-tc-subset.woff2) format("woff2");
+  font-weight:400 700; font-display:swap; unicode-range:U+2E80-9FFF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF;
+}
 body{
   margin:0; color:var(--ink); background:var(--bg); line-height:1.65;
-  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI","Helvetica Neue","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  font-family:ui-sans-serif,-apple-system,"PingFang TC","Site TC","Segoe UI",system-ui,"Helvetica Neue","Noto Sans TC","Microsoft JhengHei",sans-serif;
   -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
 }
 a{color:var(--accent); text-underline-offset:3px}
