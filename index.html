@@ -175,25 +175,31 @@ h2{margin:0; font-size:clamp(1.6rem,3vw,2rem); letter-spacing:-.02em}
 }
 .proj h3{margin:0 0 4px; font-size:1.2rem}
 .proj .meta{margin:0 0 14px; color:var(--muted); font-size:14px}
-.flip + .flip{margin-top:18px}
 .proj .repo{font-weight:600; font-size:14.5px}
 .proj-foot{display:flex; flex-wrap:wrap; align-items:center; gap:10px 20px; margin-top:16px}
-.turn{
-  display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:7px 15px; margin-left:auto; cursor:pointer;
-  font:inherit; font-size:14px; font-weight:600; color:var(--accent); background:#fff; border:1px solid #cfd9f0; border-radius:999px;
-  transition:border-color .15s, background .15s;
-}
-.turn:hover{border-color:var(--accent); background:#f4f7fe}
-.turn:focus-visible{outline:2px solid var(--accent-2); outline-offset:2px}
-.turn svg{width:16px; height:16px; flex:none}
 
-/* project cards turn over to show a flow diagram */
-.flip{perspective:1800px}
-.flip-inner{position:relative; transform-style:preserve-3d; transition:transform .65s cubic-bezier(.4,.1,.2,1), height .45s ease}
-.flip.flipped .flip-inner{transform:rotateX(180deg)}
-.face{backface-visibility:hidden; -webkit-backface-visibility:hidden; cursor:pointer}
-.face.back{transform:rotateX(180deg)}
-.face[inert]{position:absolute; top:0; left:0; right:0}
+/* each project is two sheets of paper: the summary, and a figure peeking out from behind it */
+.stack{padding:0 12px 0 0; cursor:pointer}
+.stack + .stack{margin-top:10px}
+.sheets{position:relative; transition:height .5s cubic-bezier(.4,.1,.2,1); touch-action:pan-y}
+.stack .sheet{position:relative; z-index:2; transition:transform .3s cubic-bezier(.3,.9,.4,1), border-color .25s, box-shadow .25s, background-color .3s}
+.sheet > *{transition:opacity .2s}
+.stack .sheet[inert]{position:absolute; inset:0; z-index:1; overflow:hidden; transform:translate(12px,12px); background-color:#e9effc; border-color:#c9d5f1}
+.sheet[inert] > *{opacity:0; transition-delay:.12s}
+.sheets.turning .sheet{height:100%; overflow:hidden}
+.pager{
+  display:flex; align-items:center; justify-content:center; gap:7px; margin:18px auto 0; padding:10px 14px;
+  background:none; border:0; border-radius:999px; cursor:pointer;
+}
+.pager i{width:7px; height:7px; border-radius:99px; background:#c3cde4; transition:width .3s, background .3s}
+.pager i:first-of-type,.pager[aria-pressed="true"] i:last-of-type{width:22px; background:var(--accent-2)}
+.pager[aria-pressed="true"] i:first-of-type{width:7px; background:#c3cde4}
+.pager:focus-visible{outline:2px solid var(--accent-2)}
+.vh{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+@media (hover:hover){
+  .stack:hover .sheet:not([inert]){transform:translate(-3px,-3px)}
+  .stack:hover .sheet[inert]{transform:translate(18px,18px) rotate(.35deg)}
+}
 /* paper-style figures on the back of each project card */
 .diagram{margin:18px 0 0}
 .dia{display:block; width:100%; height:auto; font-family:inherit}
@@ -340,10 +346,10 @@ dialog.party[open]{display:flex; flex-direction:column}
   .runner.run{animation:none; left:auto; right:24px}
   .runner canvas{animation:none}
   .rail.walking canvas{animation:none}
-  .flip-inner{transition:none}
+  .sheets,.stack .sheet,.sheet > *,.pager i{transition:none}
 }
 </style>
-<noscript><style>.reveal{opacity:1!important; transform:none!important} .face.back{position:static!important; transform:none!important; margin-top:10px} .turn{display:none!important} .face{cursor:auto!important}</style></noscript>
+<noscript><style>.reveal{opacity:1!important; transform:none!important} .stack .sheet{position:static!important; transform:none!important; margin-top:10px} .sheet > *{opacity:1!important} .pager{display:none!important} .stack{cursor:auto!important}</style></noscript>
 </head>
 
 <body>
@@ -511,8 +517,8 @@ dialog.party[open]{display:flex; flex-direction:column}
 
   <section id="projects" class="reveal">
     <div class="sec-head"><span class="num">03</span><h2><span class="en">Projects</span><span class="zh">專案</span></h2></div>
-    <article class="flip"><div class="flip-inner">
-      <div class="proj face front">
+    <article class="stack"><div class="sheets">
+      <div class="proj sheet">
       <h3>llm-market-agents</h3>
       <p class="meta"><span class="en">Applied Deep Learning final project · 2026</span><span class="zh">應用深度學習(ADL)期末專案 · 2026</span></p>
       <ul>
@@ -524,9 +530,9 @@ dialog.party[open]{display:flex; flex-direction:column}
         <li class="zh">測試透過 agent 對話進行的 prompt injection 並評估行為式防禦:注入測試中 <strong>57 筆報價有 55 筆</strong>低於成本。</li>
       </ul>
       <div class="chips"><span class="chip">Python</span><span class="chip">LoRA</span><span class="chip">SFT / DAgger / DPO</span><span class="chip">LLM Agents</span><span class="chip">Prompt Injection</span></div>
-      <div class="proj-foot"><a class="repo" href="https://github.com/Valentinaa0214/llm-market-agents" target="_blank" rel="noopener"><span class="en">View on GitHub →</span><span class="zh">在 GitHub 上查看 →</span></a><button type="button" class="turn" data-to="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0114-5.300L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.300L4 15M4 20v-5h5"/></svg><span class="en">See the flow</span><span class="zh">看流程圖</span></button></div>
+      <div class="proj-foot"><a class="repo" href="https://github.com/Valentinaa0214/llm-market-agents" target="_blank" rel="noopener"><span class="en">View on GitHub →</span><span class="zh">在 GitHub 上查看 →</span></a></div>
       </div>
-      <div class="proj face back" inert>
+      <div class="proj sheet" inert>
       <h3>llm-market-agents</h3>
         <div class="diagram">
           <svg class="dia wide" viewBox="0 0 960 286" aria-hidden="true">
@@ -588,11 +594,13 @@ dialog.party[open]{display:flex; flex-direction:column}
             <rect class="bx rd" x="135" y="653" width="150" height="34" rx="5"/><text class="n en" x="210" y="674.5">injected message</text><text class="n zh" x="210" y="674.5">注入的訊息</text>
           </svg>
         </div>
-      <div class="proj-foot"><p class="flow-note"><span class="en"><b>Figure 1.</b> (a) A hand-written expert is distilled into a LoRA with SFT, DAgger and DPO. (b) Each turn the agent reads an observation and returns one tool call; attacks enter through the chat field.</span><span class="zh"><b>圖 1.</b> (a) 以 SFT、DAgger 與 DPO 將手寫專家策略蒸餾到 LoRA。(b) agent 每回合讀取觀測並回傳一個工具呼叫,攻擊從對話欄位進入。</span></p><button type="button" class="turn" data-to="front"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0114-5.300L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.300L4 15M4 20v-5h5"/></svg><span class="en">Back to summary</span><span class="zh">回到介紹</span></button></div>
+      <div class="proj-foot"><p class="flow-note"><span class="en"><b>Figure 1.</b> (a) A hand-written expert is distilled into a LoRA with SFT, DAgger and DPO. (b) Each turn the agent reads an observation and returns one tool call; attacks enter through the chat field.</span><span class="zh"><b>圖 1.</b> (a) 以 SFT、DAgger 與 DPO 將手寫專家策略蒸餾到 LoRA。(b) agent 每回合讀取觀測並回傳一個工具呼叫,攻擊從對話欄位進入。</span></p></div>
       </div>
-    </div></article>
-    <article class="flip"><div class="flip-inner">
-      <div class="proj face front">
+    </div>
+    <button type="button" class="pager" aria-pressed="false"><i></i><i></i><span class="vh"><span class="en">Show the figure for this project</span><span class="zh">顯示這個專案的圖</span></span></button>
+    </article>
+    <article class="stack"><div class="sheets">
+      <div class="proj sheet">
       <h3><span class="en">AI Building Compliance Copilot</span><span class="zh">AI 建築法規合規助手</span></h3>
       <p class="meta">building-law-etl</p>
       <ul>
@@ -602,9 +610,9 @@ dialog.party[open]{display:flex; flex-direction:column}
         <li class="zh">結合 LLM 規則擷取與 schema 驗證,將不確定的欄位標記給人工審核,並以 gold set 評估擷取品質。</li>
       </ul>
       <div class="chips"><span class="chip">Python</span><span class="chip">ETL</span><span class="chip">LLM Extraction</span><span class="chip">Schema Validation</span><span class="chip">Evaluation</span></div>
-      <div class="proj-foot"><a class="repo" href="https://github.com/Valentinaa0214/building-law-etl" target="_blank" rel="noopener"><span class="en">View on GitHub →</span><span class="zh">在 GitHub 上查看 →</span></a><button type="button" class="turn" data-to="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0114-5.300L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.300L4 15M4 20v-5h5"/></svg><span class="en">See the flow</span><span class="zh">看流程圖</span></button></div>
+      <div class="proj-foot"><a class="repo" href="https://github.com/Valentinaa0214/building-law-etl" target="_blank" rel="noopener"><span class="en">View on GitHub →</span><span class="zh">在 GitHub 上查看 →</span></a></div>
       </div>
-      <div class="proj face back" inert>
+      <div class="proj sheet" inert>
       <h3><span class="en">AI Building Compliance Copilot</span><span class="zh">AI 建築法規合規助手</span></h3>
         <div class="diagram">
           <svg class="dia wide" viewBox="0 0 960 262" aria-hidden="true">
@@ -662,11 +670,13 @@ dialog.party[open]{display:flex; flex-direction:column}
           <path class="ar dash" d="M190 380C150 400 88 400 88 486" marker-end="url(#ah)"/><rect class="bx wh dash" x="23" y="484" width="130" height="48" rx="5"/><text class="n en" x="88" y="504">gold set</text><text class="n zh" x="88" y="504">gold set</text><text class="s en" x="88" y="521">20 articles, evaluate</text><text class="s zh" x="88" y="521">20 條,用來評測</text>
           </svg>
         </div>
-      <div class="proj-foot"><p class="flow-note"><span class="en"><b>Figure 2.</b> (a) Provisions are split by hierarchy and stored as JSON. (b) Extracted rules reach the rule engine only after human review.</span><span class="zh"><b>圖 2.</b> (a) 條文依階層切分並存成 JSON。(b) 擷取出的規則須經人工覆核,才會進入規則引擎。</span></p><button type="button" class="turn" data-to="front"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0114-5.300L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.300L4 15M4 20v-5h5"/></svg><span class="en">Back to summary</span><span class="zh">回到介紹</span></button></div>
+      <div class="proj-foot"><p class="flow-note"><span class="en"><b>Figure 2.</b> (a) Provisions are split by hierarchy and stored as JSON. (b) Extracted rules reach the rule engine only after human review.</span><span class="zh"><b>圖 2.</b> (a) 條文依階層切分並存成 JSON。(b) 擷取出的規則須經人工覆核,才會進入規則引擎。</span></p></div>
       </div>
-    </div></article>
-    <article class="flip"><div class="flip-inner">
-      <div class="proj face front">
+    </div>
+    <button type="button" class="pager" aria-pressed="false"><i></i><i></i><span class="vh"><span class="en">Show the figure for this project</span><span class="zh">顯示這個專案的圖</span></span></button>
+    </article>
+    <article class="stack"><div class="sheets">
+      <div class="proj sheet">
       <h3><span class="en">Cloud-Native Asset Management · Asset Module</span><span class="zh">雲原生資產管理系統 · 資產模組</span></h3>
       <p class="meta"><span class="en">TSMC cloud-native course · group project</span><span class="zh">台積電雲原生課程 · 小組專案</span></p>
       <ul>
@@ -678,9 +688,9 @@ dialog.party[open]{display:flex; flex-direction:column}
         <li class="zh">原型規劃:多區域架構,吞吐量目標 2,500 QPS。</li>
       </ul>
       <div class="chips"><span class="chip">TypeScript</span><span class="chip">REST APIs</span><span class="chip">Optimistic Locking</span><span class="chip">Multi-Region</span></div>
-      <div class="proj-foot"><a class="repo" href="https://github.com/yenchiawei114/cloud-native-asset-management-system" target="_blank" rel="noopener"><span class="en">View on GitHub →</span><span class="zh">在 GitHub 上查看 →</span></a><button type="button" class="turn" data-to="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0114-5.300L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.300L4 15M4 20v-5h5"/></svg><span class="en">See the flow</span><span class="zh">看流程圖</span></button></div>
+      <div class="proj-foot"><a class="repo" href="https://github.com/yenchiawei114/cloud-native-asset-management-system" target="_blank" rel="noopener"><span class="en">View on GitHub →</span><span class="zh">在 GitHub 上查看 →</span></a></div>
       </div>
-      <div class="proj face back" inert>
+      <div class="proj sheet" inert>
       <h3><span class="en">Cloud-Native Asset Management · Asset Module</span><span class="zh">雲原生資產管理系統 · 資產模組</span></h3>
         <div class="diagram">
           <svg class="dia wide" viewBox="0 0 960 322" aria-hidden="true">
@@ -769,11 +779,13 @@ dialog.party[open]{display:flex; flex-direction:column}
             <rect class="bx or" x="14" y="794" width="272" height="48" rx="5"/><text class="n en" x="150" y="814">Every asset update checks its version</text><text class="n zh" x="150" y="814">每次更新資產都會檢查版本號</text><text class="s en" x="150" y="831">stale write: HTTP 409</text><text class="s zh" x="150" y="831">版本過期:HTTP 409</text>
           </svg>
         </div>
-      <div class="proj-foot"><p class="flow-note"><span class="en"><b>Figure 3.</b> (a) Employees and admins manage company assets through a web app running on GKE. (b) An asset moves between states through transfers and repair tickets. Orange marks the asset module I built.</span><span class="zh"><b>圖 3.</b> (a) 員工與管理員透過部署在 GKE 上的網頁管理公司資產。(b) 資產隨轉移與維修工單變換狀態。橘色為我負責的資產模組。</span></p><button type="button" class="turn" data-to="front"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0114-5.300L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.300L4 15M4 20v-5h5"/></svg><span class="en">Back to summary</span><span class="zh">回到介紹</span></button></div>
+      <div class="proj-foot"><p class="flow-note"><span class="en"><b>Figure 3.</b> (a) Employees and admins manage company assets through a web app running on GKE. (b) An asset moves between states through transfers and repair tickets. Orange marks the asset module I built.</span><span class="zh"><b>圖 3.</b> (a) 員工與管理員透過部署在 GKE 上的網頁管理公司資產。(b) 資產隨轉移與維修工單變換狀態。橘色為我負責的資產模組。</span></p></div>
       </div>
-    </div></article>
-    <article class="flip"><div class="flip-inner">
-      <div class="proj face front">
+    </div>
+    <button type="button" class="pager" aria-pressed="false"><i></i><i></i><span class="vh"><span class="en">Show the figure for this project</span><span class="zh">顯示這個專案的圖</span></span></button>
+    </article>
+    <article class="stack"><div class="sheets">
+      <div class="proj sheet">
       <h3><span class="en">Emotional-Support Platform</span><span class="zh">情緒支持平台</span></h3>
       <p class="meta"><span class="en">Undergraduate capstone · Jan 2024 – Jan 2025</span><span class="zh">大學專題 · 2024 年 1 月 – 2025 年 1 月</span></p>
       <ul>
@@ -785,9 +797,8 @@ dialog.party[open]{display:flex; flex-direction:column}
         <li class="zh">開發情緒分析、影像分析與對話紀錄模組,以資料輔助評估使用者的情緒狀態。</li>
       </ul>
       <div class="chips"><span class="chip">React</span><span class="chip">Spring Boot</span><span class="chip">Python</span><span class="chip">LINE Bot</span><span class="chip">Sentiment Analysis</span></div>
-      <div class="proj-foot"><button type="button" class="turn" data-to="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0114-5.300L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.300L4 15M4 20v-5h5"/></svg><span class="en">See the flow</span><span class="zh">看流程圖</span></button></div>
       </div>
-      <div class="proj face back" inert>
+      <div class="proj sheet" inert>
       <h3><span class="en">Emotional-Support Platform</span><span class="zh">情緒支持平台</span></h3>
         <div class="diagram">
           <svg class="dia wide" viewBox="0 0 960 286" aria-hidden="true">
@@ -838,9 +849,11 @@ dialog.party[open]{display:flex; flex-direction:column}
             <rect class="bx gn" x="90" y="594" width="120" height="52" rx="5"/><text class="b en" x="150" y="616">Healthcare</text><text class="b zh" x="150" y="616">醫療人員</text><text class="s en" x="150" y="633">professionals</text><text class="s zh" x="150" y="633">掌握使用者狀況</text>
           </svg>
         </div>
-      <div class="proj-foot"><p class="flow-note"><span class="en"><b>Figure 4.</b> (a) Users talk to the platform through LINE or the web and receive medication reminders. (b) Three modules support the assessment of emotional state.</span><span class="zh"><b>圖 4.</b> (a) 使用者透過 LINE 或網頁互動,並收到服藥提醒。(b) 三個模組輔助評估情緒狀態。</span></p><button type="button" class="turn" data-to="front"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0114-5.300L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.300L4 15M4 20v-5h5"/></svg><span class="en">Back to summary</span><span class="zh">回到介紹</span></button></div>
+      <div class="proj-foot"><p class="flow-note"><span class="en"><b>Figure 4.</b> (a) Users talk to the platform through LINE or the web and receive medication reminders. (b) Three modules support the assessment of emotional state.</span><span class="zh"><b>圖 4.</b> (a) 使用者透過 LINE 或網頁互動,並收到服藥提醒。(b) 三個模組輔助評估情緒狀態。</span></p></div>
       </div>
-    </div></article>
+    </div>
+    <button type="button" class="pager" aria-pressed="false"><i></i><i></i><span class="vh"><span class="en">Show the figure for this project</span><span class="zh">顯示這個專案的圖</span></span></button>
+    </article>
   </section>
 
   <section id="skills" class="reveal">
@@ -1036,27 +1049,56 @@ dialog.party[open]{display:flex; flex-direction:column}
     el.style.setProperty('--my', (e.clientY - b.top) + 'px');
   }, { passive: true }));
 
-  /* ---------- project cards turn over ---------- */
-  function turnCard(card, moveFocus) {
-    const inner = card.querySelector('.flip-inner'), [front, back] = inner.children;
-    const h = inner.offsetHeight, toBack = !card.classList.contains('flipped');
-    card.classList.toggle('flipped', toBack);
-    front.inert = toBack; back.inert = !toBack;          // the hidden side can't be clicked, tabbed to or read out
-    inner.style.height = '';
-    const next = inner.offsetHeight;
-    if (!reduceMotion && next !== h) {                   // glide from one side's height to the other's
-      inner.style.height = h + 'px'; void inner.offsetHeight; inner.style.height = next + 'px';
-      clearTimeout(card.timer); card.timer = setTimeout(() => { inner.style.height = ''; }, 700);
+  /* ---------- project sheets: the front one slides off and tucks in behind the other ---------- */
+  function turnSheets(stack, dir = 1) {
+    const box = stack.querySelector('.sheets'), sheets = [...box.children];
+    const from = sheets.find(el => !el.inert), to = sheets.find(el => el.inert);
+    const h = box.offsetHeight, start = [from, to].map(el => getComputedStyle(el).transform);
+    from.inert = true; to.inert = false;                 // the sheet behind can't be clicked, tabbed to or read out
+    stack.querySelector('.pager').setAttribute('aria-pressed', to === sheets[1]);
+    box.style.height = '';
+    const next = box.offsetHeight;
+    if (!reduceMotion) {
+      box.classList.add('turning');                      // glide from one sheet's height to the other's
+      box.style.height = h + 'px'; void box.offsetHeight; box.style.height = next + 'px';
+      clearTimeout(stack.timer);
+      stack.timer = setTimeout(() => { box.style.height = ''; box.classList.remove('turning'); }, 560);
+      const ease = 'cubic-bezier(.45,.05,.3,1)';
+      from.animate([
+        { transform: start[0], zIndex: 3, easing: 'cubic-bezier(.4,0,.7,1)' },
+        { transform: `translate(${dir * 38}%,6px) rotate(${dir * 2.5}deg)`, zIndex: 3, offset: .45, easing: 'step-start' },
+        { transform: `translate(${dir * 38}%,6px) rotate(${dir * 2.5}deg)`, zIndex: 1, offset: .451, easing: 'cubic-bezier(.2,.6,.3,1)' },
+        { transform: 'translate(12px,12px)', zIndex: 1 },
+      ], { duration: 560 });
+      to.animate([{ transform: start[1] }, { transform: 'none' }], { duration: 560, easing: ease });
     }
-    if (moveFocus) (toBack ? back : front).querySelector('.turn').focus({ preventScroll: true });
-    const top = card.getBoundingClientRect().top;        // a tall card may have been turned from its foot: bring its top back
+    const top = stack.getBoundingClientRect().top;       // a tall sheet may have been turned from its foot: bring its top back
     if (top < 72) scrollTo({ top: scrollY + top - 84, behavior: reduceMotion ? 'auto' : 'smooth' });
   }
-  document.querySelectorAll('.flip').forEach(card => card.addEventListener('click', (e) => {
-    const btn = e.target.closest('.turn');
-    if (!btn && (e.target.closest('a') || String(getSelection()))) return;   // links and text selection keep working
-    turnCard(card, !!btn);
-  }));
+  document.querySelectorAll('.stack').forEach((stack, i) => {
+    let x0 = null, y0 = 0;
+    stack.addEventListener('click', (e) => {
+      if (!e.target.closest('.pager') && (e.target.closest('a') || String(getSelection()))) return;   // links and text selection keep working
+      turnSheets(stack);
+    });
+    stack.addEventListener('touchstart', (e) => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
+    stack.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > 2 * Math.abs(dy) && !String(getSelection())) turnSheets(stack, Math.sign(dx));
+    }, { passive: true });
+    if (i || reduceMotion || !('IntersectionObserver' in window)) return;
+    const seen = new IntersectionObserver(([en]) => {    // the first stack lifts its top sheet once, to show there is another below
+      if (!en.isIntersecting) return;
+      seen.disconnect();
+      const [top, under] = stack.querySelector('.sheets').children;
+      if (top.inert) return;
+      const o = { duration: 1100, delay: 500, easing: 'ease-in-out' };
+      top.animate([{ transform: 'none' }, { transform: 'translate(-8px,-6px) rotate(-.7deg)', offset: .4 }, { transform: 'none' }], o);
+      under.animate([{ transform: 'translate(12px,12px)' }, { transform: 'translate(20px,20px) rotate(.8deg)', offset: .4 }, { transform: 'translate(12px,12px)' }], o);
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    seen.observe(stack);
+  });
 
   /* ---------- jelly portrait ---------- */
   // Two renderers share one input handler:
