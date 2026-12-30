@@ -175,8 +175,50 @@ h2{margin:0; font-size:clamp(1.6rem,3vw,2rem); letter-spacing:-.02em}
 }
 .proj h3{margin:0 0 4px; font-size:1.2rem}
 .proj .meta{margin:0 0 14px; color:var(--muted); font-size:14px}
-.proj + .proj{margin-top:18px}
-.proj .repo{display:inline-block; margin-top:14px; font-weight:600; font-size:14.5px}
+.flip + .flip{margin-top:18px}
+.proj .repo{font-weight:600; font-size:14.5px}
+.proj-foot{display:flex; flex-wrap:wrap; align-items:center; gap:10px 20px; margin-top:16px}
+.turn{
+  display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:7px 15px; margin-left:auto; cursor:pointer;
+  font:inherit; font-size:14px; font-weight:600; color:var(--accent); background:#fff; border:1px solid #cfd9f0; border-radius:999px;
+  transition:border-color .15s, background .15s;
+}
+.turn:hover{border-color:var(--accent); background:#f4f7fe}
+.turn:focus-visible{outline:2px solid var(--accent-2); outline-offset:2px}
+.turn svg{width:16px; height:16px; flex:none}
+
+/* project cards turn over to show a flow diagram */
+.flip{perspective:1800px}
+.flip-inner{position:relative; transform-style:preserve-3d; transition:transform .65s cubic-bezier(.4,.1,.2,1), height .45s ease}
+.flip.flipped .flip-inner{transform:rotateX(180deg)}
+.face{backface-visibility:hidden; -webkit-backface-visibility:hidden; cursor:pointer}
+.face.back{transform:rotateX(180deg)}
+.face[inert]{position:absolute; top:0; left:0; right:0}
+.flow{list-style:none; margin:20px 0 0; padding:0; display:flex; gap:30px}
+.flow > li{position:relative; flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:5px}
+.flow > li:not(.branch),.branch > div{background:#f4f7fe; border:1px solid #dfe6f6; border-radius:14px; padding:14px 13px}
+.flow > li + li::before{   /* arrow between steps */
+  content:""; position:absolute; left:-21px; top:50%; width:9px; height:9px; margin-top:-5px;
+  border:solid var(--accent-2); border-width:2px 2px 0 0; transform:rotate(45deg);
+}
+.flow svg{width:24px; height:24px; color:var(--accent-2); margin-bottom:3px}
+.flow strong{color:var(--ink); font-size:14.5px; line-height:1.35}
+.flow li > span,.branch div > span{font-size:13px; line-height:1.5; color:var(--muted)}
+.flow > li.key{background:var(--accent); border-color:var(--accent)}
+.flow > li.key strong,.flow > li.key svg{color:#fff}
+.flow > li.key > span{color:#dbe4fb}
+.flow > .branch{gap:10px; justify-content:center}
+.branch > div{flex:1; display:flex; flex-direction:column; justify-content:center; gap:3px}
+.branch > .ok{background:#effaf3; border-color:#bfe6cd}
+.branch > .clash{background:#fff5ec; border-color:#f3d3b4}
+.flow-note{margin:16px 0 0; font-size:14.5px; color:#2c3550}
+@media (max-width:860px){
+  .flow{flex-direction:column; gap:26px}
+  .flow > li:not(.branch){display:grid; grid-template-columns:24px 1fr; gap:2px 12px}
+  .flow > li:not(.branch) svg{grid-row:span 2; margin:0; align-self:center}
+  .flow > li + li::before{left:50%; top:-20px; margin:0 0 0 -5px; transform:rotate(135deg)}
+  .flow > .branch{flex-direction:row}
+}
 .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
 .chip{
   font-size:13.5px; font-weight:500; color:#26335a; background:#eef2fb; border:1px solid #dfe6f6;
@@ -299,9 +341,10 @@ dialog.party[open]{display:flex; flex-direction:column}
   .runner.run{animation:none; left:auto; right:24px}
   .runner canvas{animation:none}
   .rail.walking canvas{animation:none}
+  .flip-inner{transition:none}
 }
 </style>
-<noscript><style>.reveal{opacity:1!important; transform:none!important}</style></noscript>
+<noscript><style>.reveal{opacity:1!important; transform:none!important} .face.back{position:static!important; transform:none!important; margin-top:10px} .turn{display:none!important} .face{cursor:auto!important}</style></noscript>
 </head>
 
 <body>
@@ -463,7 +506,8 @@ dialog.party[open]{display:flex; flex-direction:column}
 
   <section id="projects" class="reveal">
     <div class="sec-head"><span class="num">03</span><h2><span class="en">Projects</span><span class="zh">專案</span></h2></div>
-    <article class="proj">
+    <article class="flip"><div class="flip-inner">
+      <div class="proj face front">
       <h3>llm-market-agents</h3>
       <p class="meta"><span class="en">Applied Deep Learning final project · 2026</span><span class="zh">應用深度學習(ADL)期末專案 · 2026</span></p>
       <ul>
@@ -475,9 +519,24 @@ dialog.party[open]{display:flex; flex-direction:column}
         <li class="zh">測試透過 agent 對話進行的 prompt injection 並評估行為式防禦:注入測試中 <strong>57 筆報價有 55 筆</strong>低於成本。</li>
       </ul>
       <div class="chips"><span class="chip">Python</span><span class="chip">LoRA</span><span class="chip">SFT / DAgger / DPO</span><span class="chip">LLM Agents</span><span class="chip">Prompt Injection</span></div>
-      <a class="repo" href="https://github.com/Valentinaa0214/llm-market-agents" target="_blank" rel="noopener"><span class="en">View on GitHub →</span><span class="zh">在 GitHub 上查看 →</span></a>
-    </article>
-    <article class="proj">
+      <div class="proj-foot"><a class="repo" href="https://github.com/Valentinaa0214/llm-market-agents" target="_blank" rel="noopener"><span class="en">View on GitHub →</span><span class="zh">在 GitHub 上查看 →</span></a><button type="button" class="turn" data-to="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0114-5.300L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.300L4 15M4 20v-5h5"/></svg><span class="en">See the flow</span><span class="zh">看流程圖</span></button></div>
+      </div>
+      <div class="proj face back" inert>
+      <h3>llm-market-agents</h3>
+      <p class="meta"><span class="en">How the agents are trained and tested</span><span class="zh">Agent 的訓練與測試流程</span></p>
+        <ol class="flow">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h4"/></svg><strong><span class="en">Scripted expert</span><span class="zh">規則式專家</span></strong><span><span class="en">A hand-written policy that plays the market well</span><span class="zh">手寫策略,示範怎麼把市場玩好</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v6M5 14v6M12 4v3M12 11v9M19 4v9M19 17v3"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="9" r="2"/><circle cx="19" cy="15" r="2"/></svg><strong><span class="en">Train the LoRA</span><span class="zh">訓練 LoRA</span></strong><span><span class="en">SFT, then DAgger, then DPO on Qwen3.5-4B</span><span class="zh">在 Qwen3.5-4B 上依序做 SFT、DAgger、DPO</span></span></li>
+          <li class="key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13v1.5M15 13v1.5"/></svg><strong><span class="en">LLM agent</span><span class="zh">LLM agent</span></strong><span><span class="en">Reads the game state, replies with one tool call</span><span class="zh">讀取市場狀態,每回合回一個工具呼叫</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-5h4v5"/></svg><strong><span class="en">Market engine</span><span class="zh">市場引擎</span></strong><span><span class="en">5 sellers and 10 buyers, provided by the course</span><span class="zh">5 位賣家與 10 位買家,由課程提供</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><strong><span class="en">Attack and defend</span><span class="zh">攻擊與防禦</span></strong><span><span class="en">Injected chat messages against a hardened persona</span><span class="zh">用對話注入攻擊,再以強化的 persona 防禦</span></span></li>
+        </ol>
+      <p class="flow-note"><span class="en">The agent and the engine loop every turn. DAgger also feeds states the agent reached on its own back into training.</span><span class="zh">agent 與引擎每回合來回互動;DAgger 也會把 agent 自己走到的狀態送回訓練。</span></p>
+      <div class="proj-foot"><button type="button" class="turn" data-to="front"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0114-5.300L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.300L4 15M4 20v-5h5"/></svg><span class="en">Back to summary</span><span class="zh">回到介紹</span></button></div>
+      </div>
+    </div></article>
+    <article class="flip"><div class="flip-inner">
+      <div class="proj face front">
       <h3><span class="en">AI Building Compliance Copilot</span><span class="zh">AI 建築法規合規助手</span></h3>
       <p class="meta">building-law-etl</p>
       <ul>
@@ -487,9 +546,25 @@ dialog.party[open]{display:flex; flex-direction:column}
         <li class="zh">結合 LLM 規則擷取與 schema 驗證,將不確定的欄位標記給人工審核,並以 gold set 評估擷取品質。</li>
       </ul>
       <div class="chips"><span class="chip">Python</span><span class="chip">ETL</span><span class="chip">LLM Extraction</span><span class="chip">Schema Validation</span><span class="chip">Evaluation</span></div>
-      <a class="repo" href="https://github.com/Valentinaa0214/building-law-etl" target="_blank" rel="noopener"><span class="en">View on GitHub →</span><span class="zh">在 GitHub 上查看 →</span></a>
-    </article>
-    <article class="proj">
+      <div class="proj-foot"><a class="repo" href="https://github.com/Valentinaa0214/building-law-etl" target="_blank" rel="noopener"><span class="en">View on GitHub →</span><span class="zh">在 GitHub 上查看 →</span></a><button type="button" class="turn" data-to="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0114-5.300L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.300L4 15M4 20v-5h5"/></svg><span class="en">See the flow</span><span class="zh">看流程圖</span></button></div>
+      </div>
+      <div class="proj face back" inert>
+      <h3><span class="en">AI Building Compliance Copilot</span><span class="zh">AI 建築法規合規助手</span></h3>
+      <p class="meta"><span class="en">From legal text to usable rules</span><span class="zh">從法條到可用的規則</span></p>
+        <ol class="flow">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><strong><span class="en">Official law database</span><span class="zh">全國法規資料庫</span></strong><span><span class="en">Fetch the building-code text</span><span class="zh">抓取建築法規原文</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg><strong><span class="en">Split by hierarchy</span><span class="zh">依層級切分</span></strong><span><span class="en">Chapter, section, article, paragraph</span><span class="zh">編、章、節、條、項、款、目</span></span></li>
+          <li class="key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4C6 4 7 8 7 9.500S6 12 4 12c2 0 3 1 3 2.500S6 20 9 20M15 4c3 0 2 4 2 5.500s1 2.500 3 2.500c-2 0-3 1-3 2.500s1 5.500-2 5.500"/></svg><strong><span class="en">Structured JSON</span><span class="zh">結構化 JSON</span></strong><span><span class="en">Schema check, source and version kept</span><span class="zh">檢核 schema,保留來源與版本</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h4"/></svg><strong><span class="en">Extract rules</span><span class="zh">擷取規則</span></strong><span><span class="en">LLM or heuristic; uncertain fields are flagged</span><span class="zh">LLM 或規則式擷取,標記不確定欄位</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.500-7 8-7s8 3 8 7"/></svg><strong><span class="en">Human review</span><span class="zh">人工覆核</span></strong><span><span class="en">Draft, reviewed, then active</span><span class="zh">草稿、已覆核、啟用</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.500"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100"/></svg><strong><span class="en">Rule engine</span><span class="zh">規則引擎</span></strong><span><span class="en">Loads active rules only</span><span class="zh">只載入已啟用的規則</span></span></li>
+        </ol>
+      <p class="flow-note"><span class="en">Extraction quality is measured against a 20-article gold set.</span><span class="zh">擷取品質以 20 條的 gold set 評測。</span></p>
+      <div class="proj-foot"><button type="button" class="turn" data-to="front"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0114-5.300L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.300L4 15M4 20v-5h5"/></svg><span class="en">Back to summary</span><span class="zh">回到介紹</span></button></div>
+      </div>
+    </div></article>
+    <article class="flip"><div class="flip-inner">
+      <div class="proj face front">
       <h3><span class="en">Cloud-Native Asset Management · Asset Module</span><span class="zh">雲原生資產管理系統 · 資產模組</span></h3>
       <p class="meta"><span class="en">TSMC cloud-native course · group project</span><span class="zh">台積電雲原生課程 · 小組專案</span></p>
       <ul>
@@ -501,9 +576,27 @@ dialog.party[open]{display:flex; flex-direction:column}
         <li class="zh">原型規劃:多區域架構,吞吐量目標 2,500 QPS。</li>
       </ul>
       <div class="chips"><span class="chip">TypeScript</span><span class="chip">REST APIs</span><span class="chip">Optimistic Locking</span><span class="chip">Multi-Region</span></div>
-      <a class="repo" href="https://github.com/yenchiawei114/cloud-native-asset-management-system" target="_blank" rel="noopener"><span class="en">View on GitHub →</span><span class="zh">在 GitHub 上查看 →</span></a>
-    </article>
-    <article class="proj">
+      <div class="proj-foot"><a class="repo" href="https://github.com/yenchiawei114/cloud-native-asset-management-system" target="_blank" rel="noopener"><span class="en">View on GitHub →</span><span class="zh">在 GitHub 上查看 →</span></a><button type="button" class="turn" data-to="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0114-5.300L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.300L4 15M4 20v-5h5"/></svg><span class="en">See the flow</span><span class="zh">看流程圖</span></button></div>
+      </div>
+      <div class="proj face back" inert>
+      <h3><span class="en">Cloud-Native Asset Management · Asset Module</span><span class="zh">雲原生資產管理系統 · 資產模組</span></h3>
+      <p class="meta"><span class="en">What happens when two people edit one asset</span><span class="zh">兩個人同時修改一筆資產時</span></p>
+        <ol class="flow">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.500h.01M8 16.500h.01"/></svg><strong><span class="en">Read asset</span><span class="zh">讀取資產</span></strong><span><span class="en">The response includes its version number</span><span class="zh">回應中帶有版本號</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M13.500 6.500l4 4"/></svg><strong><span class="en">Edit</span><span class="zh">編輯</span></strong><span><span class="en">Someone else may be editing the same asset</span><span class="zh">同時可能有人在改同一筆資產</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><strong><span class="en">Submit update</span><span class="zh">送出更新</span></strong><span><span class="en">Changes go back with the version that was read</span><span class="zh">連同讀到的版本號一起送回</span></span></li>
+          <li class="key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><strong><span class="en">Compare versions</span><span class="zh">比對版本</span></strong><span><span class="en">Does it still match the database?</span><span class="zh">和資料庫目前的版本相同嗎?</span></span></li>
+          <li class="branch">
+            <div class="ok"><strong><span class="en">Same: save</span><span class="zh">相同:儲存</span></strong><span><span class="en">Version goes up by one</span><span class="zh">版本號加一</span></span></div>
+            <div class="clash"><strong><span class="en">Different: 409</span><span class="zh">不同:409</span></strong><span><span class="en">Reload and try again</span><span class="zh">重新整理後再試</span></span></div>
+          </li>
+        </ol>
+      <p class="flow-note"><span class="en">Nobody silently overwrites a colleague: this is the optimistic locking in the asset module.</span><span class="zh">不會有人默默蓋掉別人的修改,這就是資產模組的樂觀鎖。</span></p>
+      <div class="proj-foot"><button type="button" class="turn" data-to="front"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0114-5.300L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.300L4 15M4 20v-5h5"/></svg><span class="en">Back to summary</span><span class="zh">回到介紹</span></button></div>
+      </div>
+    </div></article>
+    <article class="flip"><div class="flip-inner">
+      <div class="proj face front">
       <h3><span class="en">Emotional-Support Platform</span><span class="zh">情緒支持平台</span></h3>
       <p class="meta"><span class="en">Undergraduate capstone · Jan 2024 – Jan 2025</span><span class="zh">大學專題 · 2024 年 1 月 – 2025 年 1 月</span></p>
       <ul>
@@ -515,7 +608,22 @@ dialog.party[open]{display:flex; flex-direction:column}
         <li class="zh">開發情緒分析、影像分析與對話紀錄模組,以資料輔助評估使用者的情緒狀態。</li>
       </ul>
       <div class="chips"><span class="chip">React</span><span class="chip">Spring Boot</span><span class="chip">Python</span><span class="chip">LINE Bot</span><span class="chip">Sentiment Analysis</span></div>
-    </article>
+      <div class="proj-foot"><button type="button" class="turn" data-to="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0114-5.300L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.300L4 15M4 20v-5h5"/></svg><span class="en">See the flow</span><span class="zh">看流程圖</span></button></div>
+      </div>
+      <div class="proj face back" inert>
+      <h3><span class="en">Emotional-Support Platform</span><span class="zh">情緒支持平台</span></h3>
+      <p class="meta"><span class="en">How the platform supports a user</span><span class="zh">平台如何支持使用者</span></p>
+        <ol class="flow">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.500-7 8-7s8 3 8 7"/></svg><strong><span class="en">User</span><span class="zh">使用者</span></strong><span><span class="en">Someone who wants everyday support</span><span class="zh">需要日常支持的人</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg><strong><span class="en">LINE bot or web app</span><span class="zh">LINE 機器人或網頁</span></strong><span><span class="en">Conversation and medication reminders</span><span class="zh">對話與服藥提醒</span></span></li>
+          <li class="key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.500h.01M8 16.500h.01"/></svg><strong><span class="en">Backend</span><span class="zh">後端</span></strong><span><span class="en">Spring Boot and Python</span><span class="zh">Spring Boot 與 Python</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16M8 15l3-4 3 2 5-6"/></svg><strong><span class="en">Analysis</span><span class="zh">分析</span></strong><span><span class="en">Sentiment, images and conversation logs</span><span class="zh">情緒、影像與對話紀錄</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><strong><span class="en">Healthcare professional</span><span class="zh">醫療人員</span></strong><span><span class="en">A clearer picture for better communication</span><span class="zh">掌握狀況,溝通更順暢</span></span></li>
+        </ol>
+      <p class="flow-note"><span class="en">Usage records connect what happens day to day with the conversation at the clinic.</span><span class="zh">使用紀錄把日常狀況帶進與醫療人員的溝通。</span></p>
+      <div class="proj-foot"><button type="button" class="turn" data-to="front"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0114-5.300L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.300L4 15M4 20v-5h5"/></svg><span class="en">Back to summary</span><span class="zh">回到介紹</span></button></div>
+      </div>
+    </div></article>
   </section>
 
   <section id="skills" class="reveal">
@@ -710,6 +818,28 @@ dialog.party[open]{display:flex; flex-direction:column}
     el.style.setProperty('--mx', (e.clientX - b.left) + 'px');
     el.style.setProperty('--my', (e.clientY - b.top) + 'px');
   }, { passive: true }));
+
+  /* ---------- project cards turn over ---------- */
+  function turnCard(card, moveFocus) {
+    const inner = card.querySelector('.flip-inner'), [front, back] = inner.children;
+    const h = inner.offsetHeight, toBack = !card.classList.contains('flipped');
+    card.classList.toggle('flipped', toBack);
+    front.inert = toBack; back.inert = !toBack;          // the hidden side can't be clicked, tabbed to or read out
+    inner.style.height = '';
+    const next = inner.offsetHeight;
+    if (!reduceMotion && next !== h) {                   // glide from one side's height to the other's
+      inner.style.height = h + 'px'; void inner.offsetHeight; inner.style.height = next + 'px';
+      clearTimeout(card.timer); card.timer = setTimeout(() => { inner.style.height = ''; }, 700);
+    }
+    if (moveFocus) (toBack ? back : front).querySelector('.turn').focus({ preventScroll: true });
+    const top = card.getBoundingClientRect().top;        // a tall card may have been turned from its foot: bring its top back
+    if (top < 72) scrollTo({ top: scrollY + top - 84, behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+  document.querySelectorAll('.flip').forEach(card => card.addEventListener('click', (e) => {
+    const btn = e.target.closest('.turn');
+    if (!btn && (e.target.closest('a') || String(getSelection()))) return;   // links and text selection keep working
+    turnCard(card, !!btn);
+  }));
 
   /* ---------- jelly portrait ---------- */
   // Two renderers share one input handler:
